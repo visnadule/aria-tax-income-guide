@@ -128,7 +128,7 @@
         "desc": "Deposit, transfer, check, cash, or app payout",
         "noWithholding": "No withholding. Gross payment arrives in your account."
       },
-      "keyInsight": "When you're paid directly, nothing is withheld. The income arrives gross. The responsibility for tax—and the timing of paying it—moves to you.",
+      "keyInsight": "When you're paid directly, nothing is withheld. The income arrives gross. The responsibility for tax and the timing of paying it moves to you.",
       "forms": {
         "title": "Form you may receive",
         "desc": "By January 31 of the following year",
@@ -136,7 +136,7 @@
         "necDesc": "Clients generally issue this form when payments reach $600 or more.",
         "kLabel": "1099-K (Platforms)",
         "kDesc": "Payment processors, gig apps, marketplaces",
-        "kNote": "The form reports payment volume — not automatically taxable income.",
+        "kNote": "The form reports payment volume, not automatically taxable income.",
         "notAllNote": "Not all 1099s are self-employment income.",
         "nothing": "Nothing",
         "stillReport": "Still report it.",
@@ -162,7 +162,7 @@
       },
       "quarterly": {
         "title": "Nothing was withheld for taxes",
-        "desc": "You may need to pay quarterly estimated tax — here's when that rule applies."
+        "desc": "You may need to pay quarterly estimated tax. Here's when that rule applies."
       }
     },
     "questions": {
@@ -187,7 +187,7 @@
     },
     "insight": {
       "title": "The key shift",
-      "content": "You became your own payroll department. No employer to withhold for you. The responsibility—and the timing—changed. You may need to pay estimated taxes quarterly to avoid penalties."
+      "content": "You became your own payroll department. No employer to withhold for you. The responsibility and the timing changed. You may need to pay estimated taxes quarterly to avoid penalties."
     },
     "explore1099": {
       "prompt": "Want to understand the different 1099 forms?",
@@ -197,7 +197,7 @@
   "pathC": {
     "badge": "Mixed Income",
     "header": "Two systems, one return",
-    "intro": "This is increasingly common. You have a job with a W-2 and also earn money independently. Your tax return reflects both—and the side income can change your outcome.",
+    "intro": "This is increasingly common. You have a job with a W-2 and also earn money independently. Your tax return reflects both, and the side income can change your outcome.",
     "flow": {
       "w2Side": "W-2 Side",
       "sideIncomeSide": "Side Income Side",
@@ -227,13 +227,13 @@
     },
     "surprise": {
       "title": "Withholding from W-2 may not be enough",
-      "body": "Your job's withholding was set for your W-2 income alone. Side income brings additional tax—with no withholding to cover it.",
+      "body": "Your job's withholding was set for your W-2 income alone. Side income brings additional tax with no withholding to cover it.",
       "tagLine": "This is why \"I had a job AND a side gig\"",
       "result": "can produce a surprise balance due"
     },
     "refundGone": {
       "title": "\"My refund disappeared\"",
-      "body": "If you had a refund before you started a side gig—and now you don't—this is usually why. The W-2 side hasn't changed. The side income brought its own taxes."
+      "body": "If you had a refund before you started a side gig but now you don't, this is usually why. The W-2 side hasn't changed. The side income brought its own taxes."
     },
     "solutions": {
       "title": "Two valid approaches",
@@ -255,7 +255,7 @@
   "pathD": {
     "badge": "Investment / Interest",
     "header": "Investment & retirement income has its own forms",
-    "intro": "When money comes from accounts—not from work—a different family of 1099s reports it. These are not self-employment. No Schedule C.",
+    "intro": "When money comes from accounts rather than work, a different family of 1099s reports it. These are not self-employment. No Schedule C.",
     "flow": {
       "account": {
         "title": "Account",
@@ -276,11 +276,11 @@
       "rLabel": "Retirement income",
       "rSublabel": "From 401(k), IRA, pension",
       "noSETax": "None trigger SE tax",
-      "passive": "These forms report investment and account income—money from accounts, not from your work. No self-employment tax. No quarterly payments needed."
+      "passive": "These forms report investment and account income: money from accounts, not from your work. No self-employment tax. No quarterly payments needed."
     },
     "insight": {
       "title": "The important distinction",
-      "content": "These 1099s report investment and account income—interest, dividends, capital gains, retirement. They are NOT the same as 1099-NEC which reports self-employment income. Different forms. Different lines on your return. Different tax treatment."
+      "content": "These 1099s report investment and account income: interest, dividends, capital gains, retirement. They are NOT the same as 1099-NEC which reports self-employment income. Different forms. Different lines on your return. Different tax treatment."
     },
     "confused": "Confused by all the 1099s? You're not alone.",
     "familyTreeLink": "See the complete 1099 family tree"
@@ -298,7 +298,7 @@
       "nec": {
         "fullName": "Nonemployee Compensation",
         "description": "Reports payments to contractors, freelancers, and non-employees. This is the modern form for what used to be Box 7 of 1099-MISC.",
-        "landingSpot": "Schedule C → Form 1040 Line 3",
+        "landingSpot": "Profit from Schedule C → Schedule 1, Line 3 → Form 1040, Line 8",
         "taxNotes": "Self-employment tax (Schedule SE) applies."
       },
       "k": {
@@ -309,7 +309,7 @@
       },
       "misc": {
         "fullName": "Miscellaneous Income",
-        "description": "Reports rents, royalties, prizes, awards, medical payments, and other income types. Box 7 used to be for self-employment—that moved to 1099-NEC.",
+        "description": "Reports rents, royalties, prizes, awards, medical payments, and other income types. Box 7 used to be for self-employment; that moved to 1099-NEC.",
         "landingSpot": "Depends on box. Rents → Schedule E. Royalties → Schedule E.",
         "taxNotes": "Not all 1099-MISC = Schedule C. Box matters."
       },
@@ -340,7 +340,7 @@
       "r": {
         "fullName": "Distributions from Pensions, Annuities, IRAs",
         "description": "401(k), IRA, pension, and other retirement plan distributions.",
-        "landingSpot": "Form 1040 Lines 5a/5b",
+        "landingSpot": "Form 1040: IRA, lines 4a/4b; pensions, annuities and employer plans, including 401(k), lines 5a/5b",
         "taxNotes": "May be taxable, partially taxable, or nontaxable."
       }
     },
@@ -354,7 +354,7 @@
     },
     "insight": {
       "title": "The biggest misconception",
-      "content": "'I got a 1099, so I'm self-employed.' Not necessarily. 1099-INT, 1099-DIV, 1099-B, and 1099-R report investment and account income—not self-employment. Only certain 1099s connect to Schedule C."
+      "content": "'I got a 1099, so I'm self-employed.' Not necessarily. 1099-INT, 1099-DIV, 1099-B, and 1099-R report investment and account income, not self-employment. Only certain 1099s connect to Schedule C."
     }
   },
   "scheduleCView": {
@@ -413,17 +413,17 @@
           "Medicare tax: 2.9%",
           "Additional Medicare: 0.9% above $200k ($250k joint)"
         ],
-        "footer": "As an employee, your employer paid half. When you're self-employed, you pay both halves—but you can deduct half on your 1040."
+        "footer": "As an employee, your employer paid half. When you're self-employed, you pay both halves, but you can deduct half on your 1040."
       }
     },
     "insight": {
       "title": "Schedule C is descriptive, not prescriptive",
-      "content": "It doesn't create a business. It reports one that already exists because of how you're earning. You don't opt into Schedule C—the nature of your income determines whether it applies."
+      "content": "It doesn't create a business. It reports one that already exists because of how you're earning. You don't opt into Schedule C; the nature of your income determines whether it applies."
     }
   },
   "comparison": {
     "header": "Same work, different arrangement",
-    "intro": "Imagine the same person doing the same kind of work, earning the same $100,000—but arranged three different ways. The tax system treats each arrangement differently, and what reaches you at the end can be very different.",
+    "intro": "Imagine the same person doing the same kind of work, earning the same $100,000, but arranged three different ways. The tax system treats each arrangement differently, and what reaches you at the end can be very different.",
     "columns": {
       "employed": {
         "title": "Employed at a firm",
@@ -509,12 +509,12 @@
       "body1": "Columns 2 and 3 use the same tax forms (1099, Schedule C, Schedule SE). The difference isn't the tax rules. It's the",
       "expenseProfile": "expense profile",
       "body1end": ".",
-      "body2": "A contracted expert usually has minimal overhead. A solo practice or small business—whether you offer services, sell goods, or run an operation—has the costs of actually running it: workspace, tools, insurance, marketing, dues, supplies."
+      "body2": "A contracted expert usually has minimal overhead. A solo practice or small business (whether you offer services, sell goods, or run an operation) has the costs of actually running it: workspace, tools, insurance, marketing, dues, supplies."
     },
     "disclaimer": {
       "label": "All numbers are illustrative.",
       "body1": "Real outcomes depend on your filing status, state, family situation, actual expenses, pre-tax contributions, credits, and many other factors.",
-      "body2": "This is a conceptual comparison of how the same gross income is treated under three structures—not a calculator, and not a recommendation for which structure is \"best\" for you. Each has legitimate use cases. The structure you choose changes what you can deduct, which changes what gets taxed, which changes what reaches you."
+      "body2": "This is a conceptual comparison of how the same gross income is treated under three structures, not a calculator or a recommendation for which structure is \"best\" for you. Each has legitimate use cases. The structure you choose changes what you can deduct, which changes what gets taxed, which changes what reaches you."
     }
   },
   "raiseCalc": {
@@ -553,9 +553,16 @@
   },
   "quarterly": {
     "thresholdTitle": "The threshold",
-    "thresholdBody": "Quarterly payments are generally required if you expect to still owe the IRS $1,000 or more at filing time — after withholding and refundable credits.",
+    "thresholdBody": "Quarterly payments are generally required if you expect to still owe the IRS $1,000 or more at filing time after withholding and refundable credits.",
     "thresholdNote": "The $1,000 is not your total tax. It's what's still owed after everything already paid in.",
-    "deadlinesTitle": "Quarterly deadlines",
+    "deadlinesTitle": "Quarterly deadlines for tax year 2025",
+    "deadlines": {
+      "q1": "Apr 15, 2025",
+      "q2": "Jun 16, 2025",
+      "q3": "Sep 15, 2025",
+      "q4": "Jan 15, 2026"
+    },
+    "deadlineWeekendNote": "If a due date falls on a weekend or legal holiday, the deadline moves to the next business day.",
     "safeHarborTitle": "The safe harbor (more detail)",
     "safeHarborIntro": "Even if you'll owe more than $1,000, you generally avoid an underpayment penalty if your withholding plus estimated payments cover at least:",
     "safeHarbor90": "90% of this year's tax",
@@ -563,7 +570,7 @@
     "safeHarbor100": "100% of last year's tax",
     "safeHarborNote": "(110% if prior-year AGI exceeded $150,000, or $75,000 if married filing separately)",
     "safeHarborSmaller": "Meeting either safe harbor generally avoids the penalty.",
-    "safeHarborW2Note": "This is why people with stable W-2 jobs and small side income often don't need separate quarterly payments — their W-2 withholding can be enough to satisfy the safe harbor on its own.",
+    "safeHarborW2Note": "This is why people with stable W-2 jobs and small side income often don't need separate quarterly payments: their W-2 withholding can be enough to satisfy the safe harbor on its own.",
     "confusionTitle": "Common confusion",
     "confusionQ": "\"My total tax will be way more than $1,000. Do I need to pay quarterly?\"",
     "confusionA": "Not necessarily. The $1,000 threshold is about what's still owed",
@@ -584,7 +591,7 @@
       "arrivesBy": "Generally issued by January 31",
       "box1": {
         "label": "Wages, tips, other compensation",
-        "desc": "Your taxable wages — gross pay reduced by 401(k), HSA, and pre-tax health insurance.",
+        "desc": "Your taxable wages: gross pay reduced by 401(k), HSA, and pre-tax health insurance.",
         "where": "Form 1040, line 1a (wages, salaries, tips)"
       },
       "box2": {
@@ -595,27 +602,27 @@
       "box3": {
         "label": "Social Security wages",
         "desc": "Wages subject to Social Security tax. Usually equals gross pay minus pre-tax health insurance. 401(k) does NOT reduce this.",
-        "where": "Internal — basis for Box 4 calculation"
+        "where": "Internal: basis for Box 4 calculation"
       },
       "box4": {
         "label": "Social Security tax withheld",
-        "desc": "Social Security tax already withheld — your half of the 12.4% SS tax (6.2% of Box 3).",
-        "where": "Internal — already remitted by employer"
+        "desc": "Social Security tax already withheld: your half of the 12.4% SS tax (6.2% of Box 3).",
+        "where": "Internal: already remitted by employer"
       },
       "box5": {
         "label": "Medicare wages and tips",
         "desc": "Wages subject to Medicare tax. Like Box 3, but no wage cap applies.",
-        "where": "Internal — basis for Box 6 calculation"
+        "where": "Internal: basis for Box 6 calculation"
       },
       "box6": {
         "label": "Medicare tax withheld",
-        "desc": "Medicare tax already withheld — your half of the 2.9% Medicare tax (1.45% of Box 5).",
-        "where": "Internal — already remitted by employer"
+        "desc": "Medicare tax already withheld: your half of the 2.9% Medicare tax (1.45% of Box 5).",
+        "where": "Internal: already remitted by employer"
       },
       "box17": {
         "label": "State income tax",
         "desc": "State income tax already withheld and remitted by your employer.",
-        "where": "Your state tax return — state tax withheld line"
+        "where": "Your state tax return: state tax withheld line"
       }
     },
     "1099nec": {
@@ -623,28 +630,28 @@
       "arrivesBy": "Generally issued by January 31",
       "box1": {
         "label": "Nonemployee compensation",
-        "desc": "Gross amount paid to you for services. Your client sends this when they paid you $600 or more during the year — it arrives by January 31. This number goes directly to Schedule C, Part I, Line 1 as gross receipts before any expense deductions.",
+        "desc": "Gross amount paid to you for services. Your client sends this when they paid you $600 or more during the year; it arrives by January 31. This number goes directly to Schedule C, Part I, Line 1 as gross receipts before any expense deductions.",
         "where": "Schedule C, Part I, Line 1 (gross receipts or sales)"
       },
       "box4": {
         "label": "Federal income tax withheld",
-        "desc": "Backup withholding — nearly always $0 for 1099-NEC. You receive the full payment amount and are responsible for estimating and paying your own taxes quarterly. If you see a non-zero amount here, it means your tax ID was flagged for backup withholding.",
-        "where": "Form 1040, Line 25a (federal tax withheld) — offsets what you owe at filing"
+        "desc": "Backup withholding is nearly always $0 for 1099-NEC. You receive the full payment amount and are responsible for estimating and paying your own taxes quarterly. If you see a non-zero amount here, it means your tax ID was flagged for backup withholding.",
+        "where": "Form 1040, Line 25b (federal tax withheld): offsets what you owe at filing"
       },
       "box5": {
         "label": "State tax withheld",
-        "desc": "State income tax withheld by the payer, if any. Nearly always $0 — self-employed workers are responsible for paying their own state estimated taxes.",
-        "where": "Your state income tax return — state tax withheld line"
+        "desc": "State income tax withheld by the payer, if any. It is nearly always $0 because self-employed workers are responsible for paying their own state estimated taxes.",
+        "where": "Your state income tax return: state tax withheld line"
       },
       "box6": {
         "label": "State / Payer's state no.",
         "desc": "The state where the income was earned and the payer's state tax ID number. Used to match the income to the correct state filing jurisdiction.",
-        "where": "State return — identifies the filing state"
+        "where": "State return: identifies the filing state"
       },
       "box7": {
         "label": "State income",
         "desc": "The amount of compensation attributable to the state listed in Box 6. Usually equals Box 1 if you work in a single state.",
-        "where": "State income tax return — same figure as Box 1 in single-state situations"
+        "where": "State income tax return: same figure as Box 1 in single-state situations"
       }
     },
     "1099k": {
@@ -652,80 +659,80 @@
       "arrivesBy": "Generally issued by January 31",
       "box1a": {
         "label": "Gross amount of payment card/third party network transactions",
-        "desc": "Total gross receipts reported to the IRS — this is before platform fees, refunds, chargebacks, or any deductions. Your actual taxable amount on Schedule C will usually be lower: you deduct platform fees and other expenses in Part II. Do not assume Box 1a equals your profit.",
-        "where": "Schedule C, Part I, Line 1 (gross receipts) — then deduct fees and refunds as expenses in Part II"
+        "desc": "Total gross receipts reported to the IRS, before platform fees, refunds, chargebacks, or any deductions. Your actual taxable amount on Schedule C will usually be lower: you deduct platform fees and other expenses in Part II. Do not assume Box 1a equals your profit.",
+        "where": "Schedule C, Part I, Line 1 (gross receipts): then deduct fees and refunds as expenses in Part II"
       },
       "box4": {
         "label": "Federal income tax withheld",
-        "desc": "Backup withholding — nearly always $0. You are responsible for paying your own taxes through quarterly estimated payments (April 15, June 16, Sept 15, Jan 15 of the following year).",
-        "where": "Form 1040, Line 25a — offsets what you owe at filing"
+        "desc": "Backup withholding is nearly always $0. You are responsible for paying your own taxes through quarterly estimated payments. For tax year 2025, the deadlines are April 15, 2025; June 16, 2025; September 15, 2025; and January 15, 2026. If a due date falls on a weekend or legal holiday, the deadline moves to the next business day.",
+        "where": "Form 1040, Line 25b: offsets what you owe at filing"
       },
       "box5a": {
         "label": "January transactions",
-        "desc": "Gross payment volume processed in January. Boxes 5a–5l break down the annual Box 1a total by month — useful for estimating quarterly tax payments.",
-        "where": "Reference — the 12-month total (5a through 5l) equals Box 1a"
+        "desc": "Gross payment volume processed in January. Boxes 5a-5l break down the annual Box 1a total by month, which is useful for estimating quarterly tax payments.",
+        "where": "Reference: the 12-month total (5a through 5l) equals Box 1a"
       },
       "box5b": {
         "label": "February transactions",
         "desc": "Gross payment volume processed in February.",
-        "where": "Reference — the 12-month total equals Box 1a"
+        "where": "Reference: the 12-month total equals Box 1a"
       },
       "box5c": {
         "label": "March transactions",
         "desc": "Gross payment volume for March. Q1 total (5a + 5b + 5c) helps you estimate how much to pay by April 15 for your first quarterly payment.",
-        "where": "Reference — the 12-month total equals Box 1a"
+        "where": "Reference: the 12-month total equals Box 1a"
       }
     },
     "scheduleC": {
       "formTitle": "Schedule C · Profit or Loss From Business",
       "filedWith": "Filed with Form 1040",
       "hoverPrompt": "Hover or focus any line to see what it reports and where it lands.",
-      "partI": "Part I — Income",
-      "partII": "Part II — Expenses",
-      "partIIBottom": "Part II — Bottom Line",
+      "partI": "Part I: Income",
+      "partII": "Part II: Expenses",
+      "partIIBottom": "Part II: Bottom Line",
       "line1": {
         "label": "Gross receipts or sales",
-        "desc": "Total income received from your business before any deductions. Includes all 1099-NEC amounts, 1099-K amounts, direct payments, and any other business revenue — whether or not you received a form.",
+        "desc": "Total income received from your business before any deductions. Includes all 1099-NEC amounts, 1099-K amounts, direct payments, and any other business revenue, whether or not you received a form.",
         "where": "Starting point for Schedule C income. Platform fees and refunds are deducted as Part II expenses."
       },
       "line7": {
         "label": "Gross income",
-        "desc": "Gross receipts minus cost of goods sold (if applicable). For most service-based freelancers, this equals Line 1 — cost of goods sold only applies if you sell physical products.",
+        "desc": "Gross receipts minus cost of goods sold (if applicable). For most service-based freelancers, this equals Line 1 because cost of goods sold only applies if you sell physical products.",
         "where": "Carries into Part II as the income figure against which expenses are subtracted."
       },
       "line8": {
         "label": "Advertising",
-        "desc": "Business promotion costs — website hosting, paid ads, business cards, social media promotion, print materials. Must be ordinary and necessary for the business.",
+        "desc": "Business promotion costs: website hosting, paid ads, business cards, social media promotion, print materials. Must be ordinary and necessary for the business.",
         "where": "Part II total → subtracted from Line 7 to reach net profit on Line 31."
       },
       "line18": {
         "label": "Office expense",
-        "desc": "Office supplies used directly in your business — printer paper, pens, folders, toner. Separate from home office (Line 30) and from equipment over $2,500 (which may need depreciation).",
+        "desc": "Office supplies used directly in your business: printer paper, pens, folders, toner. Separate from home office (Line 30) and from equipment over $2,500 (which may need depreciation).",
         "where": "Part II total → subtracted from Line 7 to reach net profit on Line 31."
       },
       "line22": {
         "label": "Supplies",
-        "desc": "Materials and supplies used in delivering your service — tools, client materials, project-specific purchases. The line between Line 18 and Line 22 is fuzzy; the IRS cares more that you claim it somewhere than exactly which line.",
+        "desc": "Materials and supplies used in delivering your service: tools, client materials, project-specific purchases. The line between Line 18 and Line 22 is fuzzy; the IRS cares more that you claim it somewhere than exactly which line.",
         "where": "Part II total → subtracted from Line 7 to reach net profit on Line 31."
       },
       "line25": {
         "label": "Utilities",
-        "desc": "Business-portion utility costs — phone (business use percentage), internet (business use percentage), electricity for a dedicated home office. You may need to allocate based on square footage or usage.",
+        "desc": "Business-portion utility costs: phone (business use percentage), internet (business use percentage), electricity for a dedicated home office. You may need to allocate based on square footage or usage.",
         "where": "Part II total → subtracted from Line 7 to reach net profit on Line 31."
       },
       "line27a": {
         "label": "Other expenses",
-        "desc": "Ordinary and necessary business expenses not listed on Lines 8–26 — software subscriptions, professional dues, continuing education, bank fees, business books, reference materials.",
+        "desc": "Ordinary and necessary business expenses not listed on Lines 8-26: software subscriptions, professional dues, continuing education, bank fees, business books, reference materials.",
         "where": "Part II total → subtracted from Line 7 to reach net profit on Line 31."
       },
       "line28": {
         "label": "Total expenses",
-        "desc": "Sum of all business expenses from Lines 8 through 27b. This is the total deductible amount against your gross income — every dollar here reduces your taxable profit.",
+        "desc": "Sum of all business expenses from Lines 8 through 27b. This is the total deductible amount against your gross income. Every dollar here reduces your taxable profit.",
         "where": "Subtracted from Line 7 (gross income) to calculate net profit on Line 31."
       },
       "line31": {
         "label": "Net profit or (loss)",
-        "desc": "Your business bottom line — gross income minus total expenses. This single number does two things: it flows to Schedule 1 as ordinary income (subject to income tax), and it also becomes the base for Schedule SE (self-employment tax). Every dollar of legitimate expense reduces both taxes simultaneously.",
+        "desc": "Your business bottom line: gross income minus total expenses. This single number does two things: it flows to Schedule 1 as ordinary income (subject to income tax), and it also becomes the base for Schedule SE (self-employment tax). Every dollar of legitimate expense reduces both taxes simultaneously.",
         "where": "Schedule 1, Line 3 → Form 1040, Line 8 (ordinary income). Also base for Schedule SE self-employment tax."
       }
     },
@@ -735,26 +742,26 @@
       "net": {
         "label": "Net SE earnings",
         "value": "From Schedule C, Line 31",
-        "desc": "Your net profit from Schedule C — gross receipts minus all allowable business expenses. This is the starting number for the entire self-employment tax calculation.",
+        "desc": "Your net profit from Schedule C: gross receipts minus all allowable business expenses. This is the starting number for the entire self-employment tax calculation.",
         "where": "Schedule SE, Line 2 or Line 3 (depending on method)"
       },
       "adjustment": {
         "label": "× 92.35%",
         "value": "SE income reduction",
-        "desc": "Multiply net earnings by 92.35% (that is, 100% minus 7.65%). This removes the employer-equivalent half of SE tax from the taxable base — mirroring how W-2 employees are not taxed on the employer share of FICA that their employer pays on their behalf.",
-        "where": "Schedule SE, Line 4a — this becomes your SE income subject to tax"
+        "desc": "Multiply net earnings by 92.35% (that is, 100% minus 7.65%). This removes the employer-equivalent half of SE tax from the taxable base, mirroring how W-2 employees are not taxed on the employer share of FICA that their employer pays on their behalf.",
+        "where": "Schedule SE, Line 4a: this becomes your SE income subject to tax"
       },
       "rate": {
         "label": "× 15.3%",
         "value": "12.4% SS + 2.9% Medicare",
-        "desc": "This is the combined employee AND employer share of FICA. A W-2 employee pays 7.65% and their employer quietly pays the other 7.65% — but as self-employed you pay both halves yourself. The rate applies to the 92.35%-adjusted amount, not your full net profit.",
-        "where": "Schedule SE, Line 12 (SS) + Line 13 (Medicare) = Line 15 total → Form 1040 Schedule 2, Line 4"
+        "desc": "This is the combined employee AND employer share of FICA. A W-2 employee pays 7.65% and their employer quietly pays the other 7.65%, but as self-employed you pay both halves yourself. The rate applies to the 92.35%-adjusted amount, not your full net profit.",
+        "where": "Schedule SE, Line 12 (self-employment tax) → Schedule 2, Line 4"
       },
       "deductible": {
         "label": "÷ 2 = Deductible half",
         "value": "Above-the-line deduction",
-        "desc": "Half of your SE tax is deductible as an above-the-line adjustment on Schedule 1. This partially compensates for paying both halves of FICA — it reduces your adjusted gross income and therefore your income tax base, even though the SE tax itself is still fully owed.",
-        "where": "Schedule 1, Line 15 → reduces Form 1040 adjusted gross income before the standard deduction"
+        "desc": "Half of your SE tax is deductible as an above-the-line adjustment on Schedule 1. This partially compensates for paying both halves of FICA: it reduces your adjusted gross income and therefore your income tax base, even though the SE tax itself is still fully owed.",
+        "where": "Schedule SE, Line 13 (deductible half of self-employment tax) → Schedule 1, Line 15 → reduces Form 1040 adjusted gross income before the standard deduction"
       }
     },
     "1099int": {
@@ -767,18 +774,18 @@
       },
       "box2": {
         "label": "Early withdrawal penalty",
-        "desc": "Penalty you paid for withdrawing from a time deposit (like a CD) before maturity. Even though it reduces your actual return, you still report the full interest in Box 1 — then deduct this penalty separately as an above-the-line adjustment.",
-        "where": "Schedule 1, Line 18 (Penalty on early withdrawal of savings) — reduces your AGI"
+        "desc": "Penalty you paid for withdrawing from a time deposit (like a CD) before maturity. Even though it reduces your actual return, you still report the full interest in Box 1, then deduct this penalty separately as an above-the-line adjustment.",
+        "where": "Schedule 1, Line 18 (Penalty on early withdrawal of savings): reduces your AGI"
       },
       "box3": {
         "label": "Interest on U.S. Savings Bonds and Treasury obligations",
-        "desc": "Interest from federal government securities — U.S. Savings Bonds (like Series EE or I), Treasury bills, notes, and bonds. This interest is exempt from state and local income tax, but is fully taxable for federal purposes.",
-        "where": "Form 1040, Line 2b (federal) — exempt from state return"
+        "desc": "Interest from federal government securities: U.S. Savings Bonds (like Series EE or I), Treasury bills, notes, and bonds. This interest is exempt from state and local income tax, but is fully taxable for federal purposes.",
+        "where": "Form 1040, Line 2b (federal): exempt from state return"
       },
       "box4": {
         "label": "Federal income tax withheld",
-        "desc": "Backup withholding applied if your tax ID was missing or flagged. Rare for most bank accounts — but if you see a non-zero amount, it means the bank has already sent that money to the IRS on your behalf.",
-        "where": "Form 1040, Line 25a (federal tax withheld) — reduces what you owe at filing"
+        "desc": "Backup withholding applied if your tax ID was missing or flagged. It is rare for most bank accounts, but if you see a non-zero amount, it means the bank has already sent that money to the IRS on your behalf.",
+        "where": "Form 1040, Line 25b (federal tax withheld): reduces what you owe at filing"
       }
     },
     "1099div": {
@@ -786,23 +793,23 @@
       "arrivesBy": "From your brokerage",
       "box1a": {
         "label": "Total ordinary dividends",
-        "desc": "All dividends received from stocks and mutual funds. This is your total dividend income — but not all of it is taxed the same way. Box 1b (below) shows the portion that qualifies for lower rates.",
+        "desc": "All dividends received from stocks and mutual funds. This is your total dividend income, but not all of it is taxed the same way. Box 1b (below) shows the portion that qualifies for lower rates.",
         "where": "Schedule B, Part II (if over $1,500 total) → Form 1040, Line 3b"
       },
       "box1b": {
         "label": "Qualified dividends",
-        "desc": "The most misunderstood box on this form. Qualified dividends are a subset of Box 1a — they come from U.S. corporations (or qualifying foreign ones) and you held the stock long enough. They are taxed at preferential long-term capital gains rates (0%, 15%, or 20%) instead of your ordinary income tax rate. A dividend is not automatically qualified just because a company declared it.",
-        "where": "Form 1040, Line 3a — taxed at capital gains rates, not ordinary income rates"
+        "desc": "The most misunderstood box on this form. Qualified dividends are a subset of Box 1a: they come from U.S. corporations (or qualifying foreign ones) and you held the stock long enough. They are taxed at preferential long-term capital gains rates (0%, 15%, or 20%) instead of your ordinary income tax rate. A dividend is not automatically qualified just because a company declared it.",
+        "where": "Form 1040, Line 3a: taxed at capital gains rates, not ordinary income rates"
       },
       "box2a": {
         "label": "Total capital gain distributions",
         "desc": "Gains distributed by mutual funds and ETFs from selling securities inside the fund during the year. You receive this even if you never sold your fund shares. Treated as long-term capital gain regardless of how long you held the fund.",
-        "where": "Schedule D, Part II (long-term) → Form 1040, Line 13"
+        "where": "Form 1040, Line 7 (through Schedule D, if required)"
       },
       "box4": {
         "label": "Federal income tax withheld",
-        "desc": "Backup withholding on dividends — rare for most investors. If non-zero, the brokerage sent this amount directly to the IRS and it counts as a tax payment you already made.",
-        "where": "Form 1040, Line 25a (federal tax withheld) — offsets what you owe"
+        "desc": "Backup withholding on dividends is rare for most investors. If non-zero, the brokerage sent this amount directly to the IRS and it counts as a tax payment you already made.",
+        "where": "Form 1040, Line 25b (federal tax withheld): offsets what you owe"
       }
     },
     "1099b": {
@@ -810,23 +817,23 @@
       "arrivesBy": "From your brokerage",
       "box1a": {
         "label": "Description of property",
-        "desc": "What was sold — typically the security name and number of shares, units of crypto, or description of property.",
+        "desc": "What was sold: typically the security name and number of shares, units of crypto, or description of property.",
         "where": "Schedule D, Part I or Part II (description column)"
       },
       "box1c": {
         "label": "Date sold or disposed",
         "desc": "The date of the sale. Combined with the purchase date, this determines whether the gain or loss is short-term (held 1 year or less) or long-term (held more than 1 year).",
-        "where": "Schedule D — determines which section (short vs. long-term) and applicable tax rate"
+        "where": "Schedule D: determines which section (short vs. long-term) and applicable tax rate"
       },
       "box1d": {
         "label": "Proceeds",
-        "desc": "The amount you received from the sale — your gross selling price. Gain or loss = Proceeds (Box 1d) minus Basis (Box 1e). If Box 1e is blank, you must determine your own cost basis.",
+        "desc": "The amount you received from the sale: your gross selling price. Gain or loss = Proceeds (Box 1d) minus Basis (Box 1e). If Box 1e is blank, you must determine your own cost basis.",
         "where": "Schedule D, Proceeds column → Form 8949 if adjustments needed"
       },
       "box1e": {
         "label": "Cost or other basis",
-        "desc": "What you originally paid for the asset (purchase price + commissions). If this box is blank or shows $0, the broker did not have basis information on file — you must look up your original purchase price and report the correct basis yourself.",
-        "where": "Schedule D, Cost/Basis column — subtracted from Box 1d to get your gain or loss"
+        "desc": "What you originally paid for the asset (purchase price + commissions). If this box is blank or shows $0, the broker did not have basis information on file. You must look up your original purchase price and report the correct basis yourself.",
+        "where": "Schedule D, Cost/Basis column: subtracted from Box 1d to get your gain or loss"
       },
       "box2": {
         "label": "Type of gain or loss",
@@ -840,22 +847,22 @@
       "box1": {
         "label": "Gross distribution",
         "desc": "Total amount distributed from your retirement account before any withholding or taxes. This is the full amount that left the account.",
-        "where": "Form 1040, Line 5a (pension/annuity total) — Box 2a is the taxable portion"
+        "where": "Form 1040: IRA, lines 4a/4b; pensions, annuities and employer plans, including 401(k), lines 5a/5b. The gross distribution goes on line 4a or 5a; Box 2a is the taxable portion"
       },
       "box2a": {
         "label": "Taxable amount",
         "desc": "The portion of the distribution subject to income tax. Usually equals Box 1 for traditional 401(k) and IRA distributions. May be less than Box 1 if you made after-tax (non-deductible) contributions.",
-        "where": "Form 1040, Line 5b (pension/annuity taxable amount) → added to ordinary income"
+        "where": "Form 1040: IRA, lines 4a/4b; pensions, annuities and employer plans, including 401(k), lines 5a/5b. The taxable amount goes on line 4b or 5b → added to ordinary income"
       },
       "box4": {
         "label": "Federal income tax withheld",
-        "desc": "Federal income tax withheld from your distribution — typically 20% for most retirement plan withdrawals, or 10% for IRA distributions (both are adjustable). This counts as a payment toward your tax bill.",
-        "where": "Form 1040, Line 25b (federal tax withheld) — reduces what you owe at filing"
+        "desc": "Federal income tax withheld from your distribution. Taxable eligible rollover distributions from employer retirement plans paid to you are subject to mandatory withholding of at least 20%. You cannot reduce or waive this minimum, but you may elect a higher rate. Mandatory withholding does not apply to a direct rollover. For nonperiodic IRA distributions, the default is 10%; you can change the rate or generally elect no withholding. Withheld tax counts as a payment toward your tax bill.",
+        "where": "Form 1040, Line 25b (federal tax withheld): reduces what you owe at filing"
       },
       "box7": {
         "label": "Distribution code(s)",
-        "desc": "The most important box on the form — even though it is just a letter or number. Code 1 = early distribution (under 59½), may trigger 10% penalty. Code 2 = early, exception applies. Code 7 = normal distribution (59½ or older). Code G = direct rollover (not taxable). The code determines whether you owe a penalty.",
-        "where": "Determines Form 5329 (additional taxes) — penalty applies if Code 1 with no exception"
+        "desc": "The most important box on the form, even though it is just a letter or number. Code 1 = early distribution (under 59½), may trigger 10% penalty. Code 2 = early, exception applies. Code 7 = normal distribution (59½ or older). Code G = direct rollover (not taxable). The code determines whether you owe a penalty.",
+        "where": "Determines Form 5329 (additional taxes): penalty applies if Code 1 with no exception"
       }
     }
   }

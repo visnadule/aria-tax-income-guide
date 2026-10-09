@@ -1,0 +1,2 @@
+- [Tax-year scope](tax-year-scope.md) — Keep 2025 tax data and illustrative comparison figures until the user requests an update; correct shared facts in EN/RU.
+- [Browser runtime compatibility](browser-runtime.md) — Local browser checks need coherent Nix libraries; arbitrary library mixes can crash Chromium.

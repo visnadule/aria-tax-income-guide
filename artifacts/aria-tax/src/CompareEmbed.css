@@ -9,7 +9,7 @@
 
 .compare-embed :is(.text-\[11px\], .text-\[12px\]) {
   font-size: 13px;
-  color: #2f3945;
+  color: #1a2330;
 }
 
 .compare-embed .text-\[13px\] {
@@ -30,10 +30,12 @@
 }
 
 .compare-embed .border {
+  border-width: 2px;
   border-color: #475569;
 }
 
 .compare-embed .border-t {
+  border-top-width: 2px;
   border-color: #475569;
 }
 
@@ -74,8 +76,19 @@
 }
 
 .compare-embed a {
-  color: #29466c;
+  color: #1e40af;
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.compare-embed a:hover {
+  color: #1e3a8a;
+}
+
+.compare-embed a:focus-visible {
+  outline: 2px solid #1e40af;
+  outline-offset: 3px;
 }
 
 .compare-embed a.quarterly-tax-link {

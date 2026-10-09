@@ -86,7 +86,7 @@ export default function CompareEmbed() {
         {/* Header */}
         <div className="text-center mb-9">
           <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#5b6f84] mb-2">
-            Aria Tax Services PA — Educational Guide
+            Aria Tax Services PA | Educational Guide
           </p>
           <h1 className="font-serif text-[26px] font-bold text-ink-900 leading-snug mb-2">
             Same income. Three ways to earn it.
@@ -127,7 +127,7 @@ export default function CompareEmbed() {
             <ul className="mt-4 pt-3 border-t border-steel-200 space-y-1">
               <Note>Employer pays the other half of FICA (7.65%)</Note>
               <Note>Benefits and workspace provided by employer</Note>
-              <Note>Taxes withheld automatically — no quarterly payments</Note>
+              <Note>Taxes withheld automatically, no quarterly payments</Note>
               <Note>No Schedule C, no SE tax</Note>
             </ul>
           </div>
@@ -156,9 +156,9 @@ export default function CompareEmbed() {
             <TakeHome amount={contracted.takeHome} />
 
             <ul className="mt-4 pt-3 border-t border-sage-200 space-y-1">
-              <Note>You pay both halves of SE tax — no employer split</Note>
+              <Note>You pay both halves of SE tax, with no employer split</Note>
               <Note>No employer-provided benefits</Note>
-              <Note>Nothing withheld — <a href="https://ariataxpa.com/quarterly-estimated-tax-calculator/" target="_blank" rel="noopener noreferrer" className="quarterly-tax-link" aria-label="quarterly payments required (opens in a new tab)">quarterly payments required</a></Note>
+              <Note>Nothing withheld: <a href="https://ariataxpa.com/quarterly-estimated-tax-calculator/" target="_blank" rel="noopener noreferrer" className="quarterly-tax-link" aria-label="quarterly payments required (opens in a new tab)">quarterly payments required</a></Note>
               <Note>Income flows through Schedule C → Schedule SE</Note>
             </ul>
           </div>
@@ -187,7 +187,7 @@ export default function CompareEmbed() {
             <TakeHome amount={soloOwner.takeHome} />
 
             <ul className="mt-4 pt-3 border-t border-sand-200 space-y-1">
-              <Note>Real overhead is deductible — lowers the taxable base</Note>
+              <Note>Real overhead is deductible and lowers the taxable base</Note>
               <Note>Higher expenses = lower net profit = lower SE tax</Note>
               <Note>SE tax applies to net profit, not gross revenue</Note>
               <Note><a href="https://ariataxpa.com/quarterly-estimated-tax-calculator/" target="_blank" rel="noopener noreferrer" className="quarterly-tax-link" aria-label="Quarterly payments required (opens in a new tab)">Quarterly payments required</a></Note>

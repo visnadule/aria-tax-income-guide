@@ -71,7 +71,7 @@
     /* ── Card base ───────────────────────────────────── */
     .card {
       border-radius: 12px;
-      border: 1px solid;
+      border: 2px solid;
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -139,7 +139,7 @@
 
     .divider {
       border: none;
-      border-top: 1px solid;
+      border-top: 2px solid;
       margin: 14px 0;
     }
 
@@ -178,7 +178,7 @@
     .take-home-box {
       margin-top: auto;
       background: #ecfdf5;
-      border: 1px solid #285440;
+      border: 2px solid #285440;
       border-radius: 8px;
       padding: 12px 14px;
       text-align: center;
@@ -207,7 +207,7 @@
     .card-notes {
       margin-top: 14px;
       padding-top: 12px;
-      border-top: 1px solid;
+      border-top: 2px solid;
     }
     .card-steel .card-notes { border-color: #475569; }
     .card-sage  .card-notes { border-color: #475569; }
@@ -297,10 +297,12 @@
       line-height: 1.6;
     }
     .widget-footer a {
-      color: #29466c;
+      color: #1e40af;
       text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
     }
-    .widget-footer a:hover { text-decoration: underline; }
+    .widget-footer a:hover { color: #1e3a8a; }
   </style>
 </head>
 <body>
@@ -308,7 +310,7 @@
 
     <!-- Header -->
     <div class="widget-header">
-      <p class="widget-eyebrow">Aria Tax Services PA — Educational Guide</p>
+      <p class="widget-eyebrow">Aria Tax Services PA | Educational Guide</p>
       <h2 class="widget-title">Same income. Three ways to earn it.</h2>
       <p class="widget-subtitle">
         The same $100,000 income is taxed very differently depending on how you
@@ -371,7 +373,7 @@
           <ul>
             <li>Employer pays the other half of FICA (7.65%)</li>
             <li>Benefits and workspace provided by employer</li>
-            <li>Taxes withheld automatically — no quarterly payments</li>
+            <li>Taxes withheld automatically, no quarterly payments</li>
             <li>No Schedule C, no SE tax</li>
           </ul>
         </div>
@@ -429,9 +431,9 @@
 
         <div class="card-notes">
           <ul>
-            <li>You pay both halves of SE tax — no employer split</li>
+            <li>You pay both halves of SE tax, with no employer split</li>
             <li>No employer-provided benefits</li>
-            <li>Nothing withheld — <a href="https://ariataxpa.com/quarterly-estimated-tax-calculator/" target="_blank" rel="noopener noreferrer" class="quarterly-tax-link" aria-label="quarterly payments required (opens in a new tab)">quarterly payments required</a></li>
+            <li>Nothing withheld: <a href="https://ariataxpa.com/quarterly-estimated-tax-calculator/" target="_blank" rel="noopener noreferrer" class="quarterly-tax-link" aria-label="quarterly payments required (opens in a new tab)">quarterly payments required</a></li>
             <li>Income flows through Schedule C → Schedule SE</li>
           </ul>
         </div>
@@ -489,7 +491,7 @@
 
         <div class="card-notes">
           <ul>
-            <li>Real overhead is deductible — lowers the taxable base</li>
+            <li>Real overhead is deductible and lowers the taxable base</li>
             <li>Higher expenses = lower net profit = lower SE tax</li>
             <li>SE tax applies to net profit, not gross revenue</li>
             <li><a href="https://ariataxpa.com/quarterly-estimated-tax-calculator/" target="_blank" rel="noopener noreferrer" class="quarterly-tax-link" aria-label="Quarterly payments required (opens in a new tab)">Quarterly payments required</a></li>

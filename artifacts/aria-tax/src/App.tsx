@@ -75,7 +75,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-cream-50 texture-paper">
+    <div className="tax-guide min-h-screen bg-cream-50 texture-paper">
       <header className="sticky top-0 bg-cream-50/95 backdrop-blur-sm border-b border-ink-100 z-50">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-1 -ml-2">
@@ -779,7 +779,7 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
         </h1>
         <p className="text-lg text-ink-600 leading-relaxed">
           This is increasingly common. You have a job with a W-2 and also earn money independently.
-          Your tax return reflects both—and the side income can change your outcome.
+          Your tax return reflects both, and the side income can change your outcome.
         </p>
       </div>
 
@@ -987,7 +987,7 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
               </h3>
               <p className="text-ink-600 leading-relaxed">
                 Your job's withholding was set for your W-2 income alone.
-                Side income brings additional tax—with no withholding to cover it.
+                Side income brings additional tax with no withholding to cover it.
               </p>
             </div>
 
@@ -1014,7 +1014,7 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
                   <div>
                     <h4 className="font-medium text-ink-800 mb-2">"My refund disappeared"</h4>
                     <p className="text-ink-600 leading-relaxed text-sm">
-                      If you had a refund before you started a side gig—and now you don't—this is usually why.
+                      If you had a refund before you started a side gig but now you don't, this is usually why.
                       The W-2 side hasn't changed. The side income brought its own taxes.
                     </p>
                   </div>
@@ -1085,7 +1085,7 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
           Investment &amp; retirement income has its own forms
         </h1>
         <p className="text-lg text-ink-600 leading-relaxed">
-          When money comes from accounts—not from work—a different family of 1099s reports it.
+          When money comes from accounts rather than work, a different family of 1099s reports it.
           These are not self-employment. No Schedule C.
         </p>
       </div>
@@ -1222,7 +1222,7 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
                 </div>
               </div>
               <p className="text-center text-sm text-ink-600 leading-relaxed">
-                These forms report investment and account income—money from accounts, not from your work.
+                These forms report investment and account income: money from accounts, not from your work.
                 No self-employment tax. No quarterly payments needed.
               </p>
             </div>
@@ -1232,7 +1232,7 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
 
       <InsightBox
         title="The important distinction"
-        content="These 1099s report investment and account income—interest, dividends, capital gains, retirement. They are NOT the same as 1099-NEC which reports self-employment income. Different forms. Different lines on your return. Different tax treatment."
+        content="These 1099s report investment and account income: interest, dividends, capital gains, retirement. They are NOT the same as 1099-NEC which reports self-employment income. Different forms. Different lines on your return. Different tax treatment."
       />
 
       <div className="mt-8 p-4 bg-steel-50 rounded-lg">
@@ -1249,6 +1249,7 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
 }
 
 function Form1099Tree({ onNavigate }: { onNavigate: (view: ViewState) => void }) {
+  const { t } = useTranslation();
   const [selectedForm, setSelectedForm] = useState<string | null>('nec');
 
   const formTree = [
@@ -1261,7 +1262,7 @@ function Form1099Tree({ onNavigate }: { onNavigate: (view: ViewState) => void })
           fullName: 'Nonemployee Compensation',
           scheduleC: true,
           description: 'Reports payments to contractors, freelancers, and non-employees. This is the modern form for what used to be Box 7 of 1099-MISC.',
-          landingSpot: 'Schedule C → Form 1040 Line 3',
+          landingSpot: t('family1099.forms.nec.landingSpot'),
           taxNotes: 'Self-employment tax (Schedule SE) applies.',
         },
         {
@@ -1283,7 +1284,7 @@ function Form1099Tree({ onNavigate }: { onNavigate: (view: ViewState) => void })
           name: '1099-MISC',
           fullName: 'Miscellaneous Income',
           scheduleC: 'Depends',
-          description: 'Reports rents, royalties, prizes, awards, medical payments, and other income types. Box 7 used to be for self-employment—that moved to 1099-NEC.',
+          description: 'Reports rents, royalties, prizes, awards, medical payments, and other income types. Box 7 used to be for self-employment; that moved to 1099-NEC.',
           landingSpot: 'Depends on box. Rents → Schedule E. Royalties → Schedule E.',
           taxNotes: 'Not all 1099-MISC = Schedule C. Box matters.',
         },
@@ -1473,7 +1474,7 @@ function Form1099Tree({ onNavigate }: { onNavigate: (view: ViewState) => void })
 
       <InsightBox
         title="The biggest misconception"
-        content="'I got a 1099, so I'm self-employed.' Not necessarily. 1099-INT, 1099-DIV, 1099-B, and 1099-R report investment and account income—not self-employment. Only certain 1099s connect to Schedule C."
+        content="'I got a 1099, so I'm self-employed.' Not necessarily. 1099-INT, 1099-DIV, 1099-B, and 1099-R report investment and account income, not self-employment. Only certain 1099s connect to Schedule C."
       />
     </div>
   );
@@ -1595,14 +1596,14 @@ function ScheduleCView({ onNavigate }: { onNavigate: (view: ViewState) => void }
             <li>Additional Medicare: 0.9% above $200k ($250k joint)</li>
           </ul>
           <p className="text-ink-600 mt-4">
-            As an employee, your employer paid half. When you're self-employed, you pay both halves—but you can deduct half on your 1040.
+            As an employee, your employer paid half. When you're self-employed, you pay both halves, but you can deduct half on your 1040.
           </p>
         </ExpandableSection>
       </div>
 
       <InsightBox
         title="Schedule C is descriptive, not prescriptive"
-        content="It doesn't create a business. It reports one that already exists because of how you're earning. You don't opt into Schedule C—the nature of your income determines whether it applies."
+        content="It doesn't create a business. It reports one that already exists because of how you're earning. You don't opt into Schedule C; the nature of your income determines whether it applies."
       />
     </div>
   );
@@ -2133,21 +2134,22 @@ function QuarterlyPaymentsDetail() {
         <div className="grid grid-cols-4 gap-2 text-center text-sm">
           <div className="p-2 bg-white rounded border border-ink-100">
             <div className="text-ink-400">Q1</div>
-            <div className="font-medium text-ink-700">Apr 15</div>
+            <div className="font-medium text-ink-700">{t('quarterly.deadlines.q1')}</div>
           </div>
           <div className="p-2 bg-white rounded border border-ink-100">
             <div className="text-ink-400">Q2</div>
-            <div className="font-medium text-ink-700">Jun 15</div>
+            <div className="font-medium text-ink-700">{t('quarterly.deadlines.q2')}</div>
           </div>
           <div className="p-2 bg-white rounded border border-ink-100">
             <div className="text-ink-400">Q3</div>
-            <div className="font-medium text-ink-700">Sep 15</div>
+            <div className="font-medium text-ink-700">{t('quarterly.deadlines.q3')}</div>
           </div>
           <div className="p-2 bg-white rounded border border-ink-100">
             <div className="text-ink-400">Q4</div>
-            <div className="font-medium text-ink-700">Jan 15 (following year)</div>
+            <div className="font-medium text-ink-700">{t('quarterly.deadlines.q4')}</div>
           </div>
         </div>
+        <p className="text-sm text-ink-800 mt-3">{t('quarterly.deadlineWeekendNote')}</p>
       </div>
 
       {/* Level 2 — Safe harbor (expandable) */}
@@ -2498,7 +2500,7 @@ function Form1099NECAnatomy() {
     {
       box: 'Box 6',
       label: t('anatomy.1099nec.box6.label'),
-      value: 'FL / —',
+      value: 'FL / N/A',
       desc: t('anatomy.1099nec.box6.desc'),
       where: t('anatomy.1099nec.box6.where'),
     },
@@ -2663,7 +2665,7 @@ function Form1099BAnatomy() {
       box: 'Box 1a',
       label: 'Description of property',
       value: '100 sh XYZ Corp',
-      desc: 'What was sold — typically the security name and number of shares, units of crypto, or description of property.',
+      desc: 'What was sold: typically the security name and number of shares, units of crypto, or description of property.',
       where: 'Schedule D, Part I or Part II (description column)',
     },
     {
@@ -2671,21 +2673,21 @@ function Form1099BAnatomy() {
       label: 'Date sold or disposed',
       value: '08/14/2024',
       desc: 'The date of the sale. Combined with the purchase date, this determines whether the gain or loss is short-term (held 1 year or less) or long-term (held more than 1 year).',
-      where: 'Schedule D — determines which section (short vs. long-term) and applicable tax rate',
+      where: 'Schedule D: determines which section (short vs. long-term) and applicable tax rate',
     },
     {
       box: 'Box 1d',
       label: 'Proceeds',
       value: '$4,820.00',
-      desc: 'The amount you received from the sale — your gross selling price. Gain or loss = Proceeds (Box 1d) minus Basis (Box 1e). If Box 1e is blank, you must determine your own cost basis.',
+      desc: 'The amount you received from the sale: your gross selling price. Gain or loss = Proceeds (Box 1d) minus Basis (Box 1e). If Box 1e is blank, you must determine your own cost basis.',
       where: 'Schedule D, Proceeds column → Form 8949 if adjustments needed',
     },
     {
       box: 'Box 1e',
       label: 'Cost or other basis',
       value: '$3,100.00',
-      desc: 'What you originally paid for the asset (purchase price + commissions). If this box is blank or shows $0, the broker did not have basis information on file — you must look up your original purchase price and report the correct basis yourself.',
-      where: 'Schedule D, Cost/Basis column — subtracted from Box 1d to get your gain or loss',
+      desc: 'What you originally paid for the asset (purchase price + commissions). If this box is blank or shows $0, the broker did not have basis information on file. You must look up your original purchase price and report the correct basis yourself.',
+      where: 'Schedule D, Cost/Basis column: subtracted from Box 1d to get your gain or loss',
     },
     {
       box: 'Box 2',
@@ -2748,6 +2750,7 @@ function Form1099BAnatomy() {
 }
 
 function Form1099RAnatomy() {
+  const { t } = useTranslation();
   const [activeTip, setActiveTip] = useState<string | null>(null);
 
   const boxes: FormBoxData[] = [
@@ -2756,7 +2759,7 @@ function Form1099RAnatomy() {
       label: 'Gross distribution',
       value: '$12,000.00',
       desc: 'Total amount distributed from your retirement account before any withholding or taxes. This is the full amount that left the account.',
-      where: 'Form 1040, Line 5a (pension/annuity total) — Box 2a is the taxable portion',
+      where: 'Form 1040, Line 5a (pension/annuity total): Box 2a is the taxable portion',
     },
     {
       box: 'Box 2a',
@@ -2769,15 +2772,15 @@ function Form1099RAnatomy() {
       box: 'Box 4',
       label: 'Federal income tax withheld',
       value: '$2,400.00',
-      desc: 'Federal income tax withheld from your distribution — typically 20% for most retirement plan withdrawals, or 10% for IRA distributions (both are adjustable). This counts as a payment toward your tax bill.',
-      where: 'Form 1040, Line 25b (federal tax withheld) — reduces what you owe at filing',
+      desc: t('anatomy.1099r.box4.desc'),
+      where: 'Form 1040, Line 25b (federal tax withheld): reduces what you owe at filing',
     },
     {
       box: 'Box 7',
       label: 'Distribution code(s)',
       value: '1',
-      desc: 'The most important box on the form — even though it is just a letter or number. Code 1 = early distribution (under 59½), may trigger 10% penalty. Code 2 = early, exception applies. Code 7 = normal distribution (59½ or older). Code G = direct rollover (not taxable). The code determines whether you owe a penalty.',
-      where: 'Determines Form 5329 (additional taxes) — penalty applies if Code 1 with no exception',
+      desc: 'The most important box on the form, even though it is just a letter or number. Code 1 = early distribution (under 59½), may trigger 10% penalty. Code 2 = early, exception applies. Code 7 = normal distribution (59½ or older). Code G = direct rollover (not taxable). The code determines whether you owe a penalty.',
+      where: 'Determines Form 5329 (additional taxes): penalty applies if Code 1 with no exception',
     },
   ];
 
@@ -2919,6 +2922,7 @@ function FormScheduleSEAnatomy() {
 }
 
 function Form1099INTAnatomy() {
+  const { t } = useTranslation();
   const [activeTip, setActiveTip] = useState<string | null>(null);
 
   const boxes: FormBoxData[] = [
@@ -2933,22 +2937,22 @@ function Form1099INTAnatomy() {
       box: 'Box 2',
       label: 'Early withdrawal penalty',
       value: '$28.00',
-      desc: 'Penalty you paid for withdrawing from a time deposit (like a CD) before maturity. Even though it reduces your actual return, you still report the full interest in Box 1 — then deduct this penalty separately as an above-the-line adjustment.',
-      where: 'Schedule 1, Line 18 (Penalty on early withdrawal of savings) — reduces your AGI',
+      desc: 'Penalty you paid for withdrawing from a time deposit (like a CD) before maturity. Even though it reduces your actual return, you still report the full interest in Box 1, then deduct this penalty separately as an above-the-line adjustment.',
+      where: 'Schedule 1, Line 18 (Penalty on early withdrawal of savings): reduces your AGI',
     },
     {
       box: 'Box 3',
       label: 'Interest on U.S. Savings Bonds and Treasury obligations',
       value: '$125.00',
-      desc: 'Interest from federal government securities — U.S. Savings Bonds (like Series EE or I), Treasury bills, notes, and bonds. This interest is exempt from state and local income tax, but is fully taxable for federal purposes.',
-      where: 'Form 1040, Line 2b (federal) — exempt from state return',
+      desc: 'Interest from federal government securities: U.S. Savings Bonds (like Series EE or I), Treasury bills, notes, and bonds. This interest is exempt from state and local income tax, but is fully taxable for federal purposes.',
+      where: 'Form 1040, Line 2b (federal): exempt from state return',
     },
     {
       box: 'Box 4',
       label: 'Federal income tax withheld',
       value: '$0.00',
-      desc: 'Backup withholding applied if your tax ID was missing or flagged. Rare for most bank accounts — but if you see a non-zero amount, it means the bank has already sent that money to the IRS on your behalf.',
-      where: 'Form 1040, Line 25a (federal tax withheld) — reduces what you owe at filing',
+      desc: 'Backup withholding applied if your tax ID was missing or flagged. It is rare for most bank accounts, but if you see a non-zero amount, it means the bank has already sent that money to the IRS on your behalf.',
+      where: t('anatomy.1099int.box4.where'),
     },
   ];
 
@@ -3004,6 +3008,7 @@ function Form1099INTAnatomy() {
 }
 
 function Form1099DIVAnatomy() {
+  const { t } = useTranslation();
   const [activeTip, setActiveTip] = useState<string | null>(null);
 
   const boxes: FormBoxData[] = [
@@ -3011,29 +3016,29 @@ function Form1099DIVAnatomy() {
       box: 'Box 1a',
       label: 'Total ordinary dividends',
       value: '$820.00',
-      desc: 'All dividends received from stocks and mutual funds. This is your total dividend income — but not all of it is taxed the same way. Box 1b (below) shows the portion that qualifies for lower rates.',
+      desc: 'All dividends received from stocks and mutual funds. This is your total dividend income, but not all of it is taxed the same way. Box 1b (below) shows the portion that qualifies for lower rates.',
       where: 'Schedule B, Part II (if over $1,500 total) → Form 1040, Line 3b',
     },
     {
       box: 'Box 1b',
       label: 'Qualified dividends',
       value: '$680.00',
-      desc: 'The most misunderstood box on this form. Qualified dividends are a subset of Box 1a — they come from U.S. corporations (or qualifying foreign ones) and you held the stock long enough. They are taxed at preferential long-term capital gains rates (0%, 15%, or 20%) instead of your ordinary income tax rate. A dividend is not automatically qualified just because a company declared it.',
-      where: 'Form 1040, Line 3a — taxed at capital gains rates, not ordinary income rates',
+      desc: 'The most misunderstood box on this form. Qualified dividends are a subset of Box 1a: they come from U.S. corporations (or qualifying foreign ones) and you held the stock long enough. They are taxed at preferential long-term capital gains rates (0%, 15%, or 20%) instead of your ordinary income tax rate. A dividend is not automatically qualified just because a company declared it.',
+      where: 'Form 1040, Line 3a: taxed at capital gains rates, not ordinary income rates',
     },
     {
       box: 'Box 2a',
       label: 'Total capital gain distributions',
       value: '$145.00',
       desc: 'Gains distributed by mutual funds and ETFs from selling securities inside the fund during the year. You receive this even if you never sold your fund shares. Treated as long-term capital gain regardless of how long you held the fund.',
-      where: 'Schedule D, Part II (long-term) → Form 1040, Line 13',
+      where: t('anatomy.1099div.box2a.where'),
     },
     {
       box: 'Box 4',
       label: 'Federal income tax withheld',
       value: '$0.00',
-      desc: 'Backup withholding on dividends — rare for most investors. If non-zero, the brokerage sent this amount directly to the IRS and it counts as a tax payment you already made.',
-      where: 'Form 1040, Line 25a (federal tax withheld) — offsets what you owe',
+      desc: 'Backup withholding on dividends is rare for most investors. If non-zero, the brokerage sent this amount directly to the IRS and it counts as a tax payment you already made.',
+      where: t('anatomy.1099div.box4.where'),
     },
   ];
 
@@ -3141,14 +3146,6 @@ function RaiseVisualizer() {
     hoh: 23625,
   };
 
-  // Additional Medicare Tax thresholds — stable since 2013, not inflation-adjusted
-  const additionalMedicareThresholds: Record<'single' | 'mfj' | 'mfs' | 'hoh', number> = {
-    single: 200000,
-    mfj:    250000,
-    mfs:    125000,
-    hoh:    200000,
-  };
-
   const calculateTax = (grossSalary: number) => {
     const brackets = taxBrackets[filingStatus];
     const standardDeduction = standardDeductions[filingStatus];
@@ -3167,15 +3164,12 @@ function RaiseVisualizer() {
       }
     }
 
-    // Additional Medicare Tax: 0.9% on gross wages above filing-status threshold
-    const amtThreshold = additionalMedicareThresholds[filingStatus];
-    const additionalMedicareTax = Math.max(0, grossSalary - amtThreshold) * 0.009;
-    tax += additionalMedicareTax;
-
     const effectiveRate = grossSalary > 0 ? (tax / grossSalary) * 100 : 0;
-    const marginalRate = brackets.find(b => b.threshold < taxableIncome && taxableIncome <= b.limit)?.rate || brackets[brackets.length - 1].rate;
+    const marginalRate = taxableIncome === 0
+      ? brackets[0].rate
+      : brackets.find(b => b.threshold < taxableIncome && taxableIncome <= b.limit)?.rate || brackets[brackets.length - 1].rate;
 
-    return { tax, layers, effectiveRate, marginalRate, taxableIncome, additionalMedicareTax };
+    return { tax, layers, effectiveRate, marginalRate, taxableIncome };
   };
 
   const current = calculateTax(salary);
@@ -3255,7 +3249,7 @@ function RaiseVisualizer() {
               ))}
               <div className="flex items-center gap-3">
                 <div className="flex-1 h-8 bg-gradient-to-r from-ink-100 to-ink-200 rounded-lg flex items-center justify-center text-xs font-medium text-ink-500">
-                  ${standardDeductions[filingStatus].toLocaleString()} — {t('raiseCalc.stdDeductionBar')}
+                  ${standardDeductions[filingStatus].toLocaleString()}: {t('raiseCalc.stdDeductionBar')}
                 </div>
                 <div className="w-20 text-right font-mono text-sm text-ink-400">$0</div>
               </div>
@@ -3353,7 +3347,7 @@ function RaiseVisualizer() {
                       ))}
                       <div className="flex items-center gap-2 text-xs">
                         <div className="flex-1 h-6 bg-ink-100 rounded flex items-center justify-center font-medium text-ink-500">
-                          ${standardDeductions[filingStatus].toLocaleString()} — {t('raiseCalc.stdDeductionBar')}
+                          ${standardDeductions[filingStatus].toLocaleString()}: {t('raiseCalc.stdDeductionBar')}
                         </div>
                         <div className="w-16 text-right font-mono text-ink-400">$0</div>
                       </div>
@@ -3390,7 +3384,7 @@ function RaiseVisualizer() {
                       ))}
                       <div className="flex items-center gap-2 text-xs">
                         <div className="flex-1 h-6 bg-ink-100 rounded flex items-center justify-center font-medium text-ink-500">
-                          ${standardDeductions[filingStatus].toLocaleString()} — {t('raiseCalc.stdDeductionBar')}
+                          ${standardDeductions[filingStatus].toLocaleString()}: {t('raiseCalc.stdDeductionBar')}
                         </div>
                         <div className="w-16 text-right font-mono text-ink-400">$0</div>
                       </div>

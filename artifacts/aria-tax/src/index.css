@@ -98,3 +98,101 @@
       url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e8e8e8' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
   }
 }
+
+/* Readability adjustments, scoped to the guide without changing its grid or spacing. */
+.tax-guide .text-xs {
+  font-size: 13px;
+}
+
+.tax-guide :is(.text-ink-300, .text-ink-400, .text-ink-500, .text-ink-600) {
+  color: #262626;
+}
+
+.tax-guide :is(.text-steel-400, .text-steel-500, .text-steel-600, .text-steel-700) {
+  color: #29466c;
+}
+
+.tax-guide :is(.text-sage-400, .text-sage-500, .text-sage-600) {
+  color: #24452c;
+}
+
+.tax-guide :is(.text-sand-400, .text-sand-500, .text-sand-600, .text-sand-700) {
+  color: #624016;
+}
+
+.tax-guide :is(.text-red-500, .text-red-600, .text-red-700) {
+  color: #991b1b;
+}
+
+.tax-guide :is(.text-emerald-500, .text-emerald-600, .text-emerald-700) {
+  color: #174b36;
+}
+
+.tax-guide .bg-steel-600 {
+  background-color: #29466c;
+}
+
+.tax-guide :is(.border, .border-2) {
+  border-width: 2px;
+  border-color: #475569;
+}
+
+.tax-guide :is(.border-t, .border-t-2) {
+  border-top-width: 2px;
+  border-top-color: #475569;
+}
+
+.tax-guide .border-b {
+  border-bottom-width: 2px;
+  border-bottom-color: #475569;
+}
+
+.tax-guide :is(a, .text-link) {
+  color: #1e40af;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.tax-guide :is(a, .text-link):hover {
+  color: #1e3a8a;
+}
+
+.tax-guide :is(a, button, input):focus-visible {
+  outline: 2px solid #1e40af;
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  .tax-guide header > div {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+
+  .tax-guide header nav {
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-end;
+    gap: 0;
+  }
+
+  .tax-guide header nav > button {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+
+  .tax-guide header nav > div {
+    margin-left: 2px;
+    padding-left: 2px;
+    flex-shrink: 0;
+  }
+
+  .tax-guide header nav > div button {
+    padding-inline: 4px;
+  }
+
+  .tax-guide .grid-cols-4 > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

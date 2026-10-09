@@ -35,7 +35,7 @@ export default function GlossaryTerm({ term, children }: GlossaryTermProps) {
       </button>
       {show && (
         <span className="absolute left-0 top-full mt-1 z-30 bg-ink-800 text-white text-xs rounded-xl p-3 shadow-xl w-72 leading-relaxed pointer-events-none block">
-          <span className="font-semibold">{term}</span> — {definition}
+          <span className="font-semibold">{term}</span>: {definition}
         </span>
       )}
     </span>
