@@ -82,7 +82,7 @@
         "desc": "Generally issued by January 31 of the following year"
       },
       "form1040": {
-        "title": "Form 1040, Line 1",
+        "title": "Form 1040, Line 1a",
         "desc": "Wages, salaries, tips",
         "noScheduleC": "No Schedule C",
         "noScheduleSE": "No Schedule SE",
@@ -303,7 +303,7 @@
       },
       "k": {
         "fullName": "Payment Card and Third Party Network Transactions",
-        "description": "Reports payments received through payment apps (Venmo, PayPal) and platforms. Thresholds are changing.",
+        "description": "Reports payments received through payment apps (Venmo, PayPal) and platforms. Payment apps and online marketplaces generally must issue it when payments exceed $20,000 and there are more than 200 transactions; payment card processors have no threshold.",
         "landingSpot": "Often Schedule C. Sometimes just gross receipts.",
         "taxNotes": "May indicate self-employment income. Context matters."
       },
@@ -856,7 +856,7 @@
       },
       "box4": {
         "label": "Federal income tax withheld",
-        "desc": "Federal income tax withheld from your distribution. Taxable eligible rollover distributions from employer retirement plans paid to you are subject to mandatory withholding of at least 20%. You cannot reduce or waive this minimum, but you may elect a higher rate. Mandatory withholding does not apply to a direct rollover. For nonperiodic IRA distributions, the default is 10%; you can change the rate or generally elect no withholding. Withheld tax counts as a payment toward your tax bill.",
+        "desc": "Federal income tax withheld from your distribution. Taxable eligible rollover distributions from employer retirement plans paid to you are subject to mandatory withholding of at least 20%. You cannot reduce or waive this minimum. Mandatory withholding does not apply to a direct rollover. For nonperiodic IRA distributions, the default is 10%; you can change the rate or generally elect no withholding. Withheld tax counts as a payment toward your tax bill.",
         "where": "Form 1040, Line 25b (federal tax withheld): reduces what you owe at filing"
       },
       "box7": {
