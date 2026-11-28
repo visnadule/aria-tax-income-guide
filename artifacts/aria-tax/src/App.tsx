@@ -54,6 +54,10 @@ function LanguageToggle() {
 
 function App() {
   const [view, setView] = useState<ViewState>('entry');
+  // Where the Back button of the reference views (1099 tree, Schedule C) returns to.
+  const [backTarget, setBackTarget] = useState<ViewState>('entry');
+  // Which form is preselected when the 1099 tree opens.
+  const [treeSelection, setTreeSelection] = useState<string>('nec');
   const [reducedMotion, setReducedMotion] = useState(false);
   const { t } = useTranslation();
 
@@ -65,7 +69,14 @@ function App() {
     return () => mediaQuery.removeEventListener('change', handler);
   }, []);
 
-  const navigate = (newView: ViewState) => {
+  const navigate = (newView: ViewState, select1099?: string) => {
+    const isReference = (v: ViewState) => v === 'form1099Tree' || v === 'scheduleC';
+    if (isReference(newView) && !isReference(view)) {
+      setBackTarget(view);
+    }
+    if (newView === 'form1099Tree') {
+      setTreeSelection(select1099 ?? 'nec');
+    }
     if (reducedMotion) {
       setView(newView);
     } else {
@@ -128,8 +139,10 @@ function App() {
         {view === 'freelance' && <FreelanceRoadmap onNavigate={navigate} />}
         {view === 'mixed' && <MixedRoadmap onNavigate={navigate} />}
         {view === 'investment' && <InvestmentRoadmap onNavigate={navigate} />}
-        {view === 'form1099Tree' && <Form1099Tree onNavigate={navigate} />}
-        {view === 'scheduleC' && <ScheduleCView onNavigate={navigate} />}
+        {view === 'form1099Tree' && (
+          <Form1099Tree onNavigate={navigate} backTo={backTarget} initialForm={treeSelection} />
+        )}
+        {view === 'scheduleC' && <ScheduleCView onNavigate={navigate} backTo={backTarget} />}
         {view === 'comparison' && <ComparisonView onNavigate={navigate} />}
       </main>
 
@@ -223,15 +236,15 @@ function IncomeCard({
         {title}
       </h3>
       <p className="text-ink-500 leading-relaxed">{description}</p>
-      <div className="mt-6 flex items-center text-steel-500 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="mt-6 flex items-center text-steel-500 text-sm font-medium group-hover:text-steel-700 transition-colors">
         {t('common.explorePath')}
-        <ArrowRight className="w-4 h-4 ml-2" />
+        <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
       </div>
     </button>
   );
 }
 
-function BackButton({ onClick }: { onClick: () => void }) {
+function BackButton({ onClick, label }: { onClick: () => void; label?: string }) {
   const { t } = useTranslation();
   return (
     <button
@@ -239,7 +252,7 @@ function BackButton({ onClick }: { onClick: () => void }) {
       className="focus-ring rounded-lg inline-flex items-center text-ink-500 hover:text-ink-700 mb-8 transition-colors group"
     >
       <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-      {t('common.backToStart')}
+      {label ?? t('common.backToStart')}
     </button>
   );
 }
@@ -765,6 +778,7 @@ function FlowConnector() {
 }
 
 function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void }) {
+  const { t } = useTranslation();
   return (
     <div className="animate-fade-in max-w-4xl mx-auto">
       <BackButton onClick={() => onNavigate('entry')} />
@@ -772,14 +786,13 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
       <div className="mb-12">
         <div className="inline-flex items-center gap-2 text-sm text-sand-700 mb-4 bg-sand-100 px-4 py-2 rounded-full">
           <Layers className="w-4 h-4" />
-          Mixed Income
+          {t('pathC.badge')}
         </div>
         <h1 className="text-3xl md:text-4xl font-serif text-ink-900 mb-6">
-          Two systems, one return
+          {t('pathC.header')}
         </h1>
         <p className="text-lg text-ink-600 leading-relaxed">
-          This is increasingly common. You have a job with a W-2 and also earn money independently.
-          Your tax return reflects both, and the side income can change your outcome.
+          {t('pathC.intro')}
         </p>
       </div>
 
@@ -795,8 +808,8 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
                   <Building className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs text-steel-500 uppercase tracking-wide">W-2 Side</div>
-                  <div className="font-medium text-ink-800">Employer</div>
+                  <div className="text-xs text-steel-500 uppercase tracking-wide">{t('pathC.flow.w2Side')}</div>
+                  <div className="font-medium text-ink-800">{t('pathA.flow.employer.title')}</div>
                 </div>
               </div>
             </div>
@@ -808,8 +821,8 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
                   <User className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs text-sage-600 uppercase tracking-wide">Side Income Side</div>
-                  <div className="font-medium text-ink-800">Clients, Platforms</div>
+                  <div className="text-xs text-sage-600 uppercase tracking-wide">{t('pathC.flow.sideIncomeSide')}</div>
+                  <div className="font-medium text-ink-800">{t('pathC.flow.clients')}</div>
                 </div>
               </div>
             </div>
@@ -831,8 +844,8 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
               <div className="flex items-center gap-3">
                 <Wallet className="w-5 h-5 text-steel-500" />
                 <div>
-                  <div className="font-medium text-ink-800">Paycheck</div>
-                  <div className="text-sm text-ink-500">With taxes already withheld</div>
+                  <div className="font-medium text-ink-800">{t('pathC.flow.paycheck')}</div>
+                  <div className="text-sm text-ink-500">{t('pathC.flow.paycheckDesc')}</div>
                 </div>
               </div>
             </div>
@@ -840,8 +853,8 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
               <div className="flex items-center gap-3">
                 <Wallet className="w-5 h-5 text-sage-500" />
                 <div>
-                  <div className="font-medium text-ink-800">Direct payment</div>
-                  <div className="text-sm text-ink-500">Gross amount, no withholding</div>
+                  <div className="font-medium text-ink-800">{t('pathC.flow.directPayment')}</div>
+                  <div className="text-sm text-ink-500">{t('pathC.flow.directPaymentDesc')}</div>
                 </div>
               </div>
             </div>
@@ -864,7 +877,7 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
                 <FileText className="w-5 h-5 text-steel-500" />
                 <div>
                   <div className="font-mono font-medium text-steel-700">W-2</div>
-                  <div className="text-sm text-ink-500">Generally issued by January 31</div>
+                  <div className="text-sm text-ink-500">{t('common.arrivesJan31')}</div>
                 </div>
               </div>
             </div>
@@ -872,16 +885,16 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
               <div className="flex items-start gap-3">
                 <FileText className="w-5 h-5 text-sage-500 mt-0.5" />
                 <div>
-                  <div className="font-medium text-ink-800 mb-2">1099-NEC / 1099-K / or nothing</div>
+                  <div className="font-medium text-ink-800 mb-2">{t('pathC.flow.formsTitle')}</div>
                   <div className="space-y-1.5">
                     <div className="inline-block text-xs bg-sage-100 text-sage-700 px-2 py-0.5 rounded">
-                      1099-NEC (most common)
+                      {t('pathC.flow.necTag')}
                     </div>
                     <div className="inline-block text-xs bg-sand-100 text-sand-700 px-2 py-0.5 rounded ml-2">
-                      1099-K (platforms)
+                      {t('pathC.flow.kTag')}
                     </div>
                     <div className="inline-block text-xs bg-ink-100 text-ink-500 px-2 py-0.5 rounded ml-2">
-                      Nothing (still report)
+                      {t('pathC.flow.nothingTag')}
                     </div>
                   </div>
                 </div>
@@ -909,8 +922,8 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
                   <Percent className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="font-medium text-ink-800">Withholding done</div>
-                  <div className="text-sm text-sage-600">Federal, state, FICA already taken</div>
+                  <div className="font-medium text-ink-800">{t('pathC.flow.withholdingDone')}</div>
+                  <div className="text-sm text-sage-600">{t('pathC.flow.withholdingDoneDesc')}</div>
                 </div>
               </div>
             </div>
@@ -920,8 +933,8 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
                   <X className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="font-medium text-ink-800">Nothing withheld</div>
-                  <div className="text-sm text-red-600">Full responsibility shifts to you</div>
+                  <div className="font-medium text-ink-800">{t('pathC.flow.nothingWithheld')}</div>
+                  <div className="text-sm text-red-600">{t('pathC.flow.nothingWithheldDesc')}</div>
                 </div>
               </div>
             </div>
@@ -937,8 +950,8 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
               <div className="flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-steel-100 to-sage-100 text-steel-700 mb-4">
                 <FileText className="w-10 h-10" />
               </div>
-              <h3 className="text-xl font-serif text-ink-800 text-center mb-2">Both land on Form 1040</h3>
-              <p className="text-sm text-ink-500 text-center">W-2 wages + Schedule C net profit combined</p>
+              <h3 className="text-xl font-serif text-ink-800 text-center mb-2">{t('pathC.flow.bothLand')}</h3>
+              <p className="text-sm text-ink-500 text-center">{t('pathC.flow.bothLandDesc')}</p>
             </div>
           </div>
 
@@ -947,16 +960,16 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
             <div className="p-8 flex flex-col items-center">
               <ArrowDown className="w-5 h-5 text-sage-400 mb-4" />
               <div className="text-center mb-6">
-                <div className="text-sm text-sage-600 mb-1">Side income only:</div>
-                <h3 className="text-lg font-serif text-ink-800">Flows through Schedule C first</h3>
+                <div className="text-sm text-sage-600 mb-1">{t('pathC.flow.sideIncomeOnly')}</div>
+                <h3 className="text-lg font-serif text-ink-800">{t('pathC.flow.flowsThrough')}</h3>
               </div>
 
               <div className="w-full max-w-md space-y-3">
                 <div className="bg-white rounded-xl p-4 border border-sage-200 flex items-center gap-4">
                   <Receipt className="w-5 h-5 text-sage-600 flex-shrink-0" />
                   <div>
-                    <div className="font-medium text-ink-800">Schedule C</div>
-                    <div className="text-sm text-ink-500">Report income, expenses, calculate net profit</div>
+                    <div className="font-medium text-ink-800">{t('pathC.flow.scheduleC.title')}</div>
+                    <div className="text-sm text-ink-500">{t('pathC.flow.scheduleC.desc')}</div>
                   </div>
                 </div>
 
@@ -967,9 +980,10 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
                 <div className="bg-white rounded-xl p-4 border-2 border-sand-300 flex items-center gap-4">
                   <Calculator className="w-5 h-5 text-sand-600 flex-shrink-0" />
                   <div>
-                    <div className="font-medium text-ink-800">Self-employment tax applies</div>
-                    <div className="text-sm text-sand-600 font-medium">15.3% on net profit</div>
-                    <div className="text-xs text-ink-400 mt-1">In addition to income tax</div>
+                    <div className="font-medium text-ink-800">{t('pathC.flow.seTax.title')}</div>
+                    <div className="text-sm text-sand-600 font-medium">{t('pathC.flow.seTax.rate')}</div>
+                    <div className="text-xs text-ink-400 mt-1">{t('pathC.flow.seTax.inAddition')}</div>
+                    <div className="text-xs text-ink-400 mt-1">{t('pathC.flow.seTax.note')}</div>
                   </div>
                 </div>
               </div>
@@ -983,21 +997,20 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
                 <HelpCircle className="w-8 h-8" />
               </div>
               <h3 className="text-xl font-serif text-ink-800 mb-3">
-                Withholding from W-2 may not be enough
+                {t('pathC.surprise.title')}
               </h3>
               <p className="text-ink-600 leading-relaxed">
-                Your job's withholding was set for your W-2 income alone.
-                Side income brings additional tax with no withholding to cover it.
+                {t('pathC.surprise.body')}
               </p>
             </div>
 
             <div className="max-w-xl mx-auto bg-white rounded-xl p-6 border-2 border-sand-300 shadow-sm">
               <div className="text-center mb-4">
                 <div className="text-sm font-medium text-sand-700 mb-2">
-                  This is why "I had a job AND a side gig"
+                  {t('pathC.surprise.tagLine')}
                 </div>
                 <div className="text-lg font-serif text-ink-800">
-                  can produce a surprise balance due
+                  {t('pathC.surprise.result')}
                 </div>
               </div>
             </div>
@@ -1012,10 +1025,9 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
                     <Clock className="w-6 h-6" />
                   </div>
                   <div>
-                    <h4 className="font-medium text-ink-800 mb-2">"My refund disappeared"</h4>
+                    <h4 className="font-medium text-ink-800 mb-2">{t('pathC.refundGone.title')}</h4>
                     <p className="text-ink-600 leading-relaxed text-sm">
-                      If you had a refund before you started a side gig but now you don't, this is usually why.
-                      The W-2 side hasn't changed. The side income brought its own taxes.
+                      {t('pathC.refundGone.body')}
                     </p>
                   </div>
                 </div>
@@ -1027,7 +1039,7 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
           <div className="border-t border-ink-100 bg-gradient-to-b from-steel-50 to-white p-8">
             <div className="max-w-2xl mx-auto">
               <h3 className="text-xl font-serif text-ink-800 text-center mb-6">
-                Two valid approaches
+                {t('pathC.solutions.title')}
               </h3>
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="bg-white rounded-xl p-5 border-2 border-steel-200">
@@ -1035,11 +1047,10 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
                     <div className="w-10 h-10 rounded-lg bg-steel-100 text-steel-600 flex items-center justify-center">
                       <FileText className="w-5 h-5" />
                     </div>
-                    <div className="font-medium text-ink-800">Adjust W-4</div>
+                    <div className="font-medium text-ink-800">{t('pathC.solutions.w4.title')}</div>
                   </div>
                   <p className="text-sm text-ink-600 leading-relaxed">
-                    Increase withholding from your paycheck to cover side income tax too.
-                    One change, no extra forms. Set it and forget it.
+                    {t('pathC.solutions.w4.body')}
                   </p>
                 </div>
                 <div className="bg-white rounded-xl p-5 border-2 border-sage-200">
@@ -1047,16 +1058,15 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
                     <div className="w-10 h-10 rounded-lg bg-sage-100 text-sage-600 flex items-center justify-center">
                       <Clock className="w-5 h-5" />
                     </div>
-                    <div className="font-medium text-ink-800">Quarterly payments</div>
+                    <div className="font-medium text-ink-800">{t('pathC.solutions.quarterly.title')}</div>
                   </div>
                   <p className="text-sm text-ink-600 leading-relaxed">
-                    Make estimated tax payments on your side income using Form 1040-ES.
-                    More bookkeeping, but keeps side and job separate.
+                    {t('pathC.solutions.quarterly.body')}
                   </p>
                 </div>
               </div>
               <p className="text-center text-sm text-ink-500 mt-6">
-                Both are valid. Both prevent surprises.
+                {t('pathC.solutions.bothValid')}
               </p>
             </div>
           </div>
@@ -1064,14 +1074,15 @@ function MixedRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void })
       </div>
 
       <InsightBox
-        title="You're running two tax profiles"
-        content="The W-2 side is handled for you. The side-income side requires your attention. They meet on one 1040. Many people in this situation underwithhold because they don't account for self-employment tax on side income."
+        title={t('pathC.insight.title')}
+        content={t('pathC.insight.content')}
       />
     </div>
   );
 }
 
-function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => void }) {
+function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState, select1099?: string) => void }) {
+  const { t } = useTranslation();
   return (
     <div className="animate-fade-in max-w-3xl mx-auto">
       <BackButton onClick={() => onNavigate('entry')} />
@@ -1079,14 +1090,13 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
       <div className="mb-12">
         <div className="inline-flex items-center gap-2 text-sm text-sand-600 mb-4 bg-sand-50 px-4 py-2 rounded-full">
           <TrendingUp className="w-4 h-4" />
-          Investment / Interest
+          {t('pathD.badge')}
         </div>
         <h1 className="text-3xl md:text-4xl font-serif text-ink-900 mb-6">
-          Investment &amp; retirement income has its own forms
+          {t('pathD.header')}
         </h1>
         <p className="text-lg text-ink-600 leading-relaxed">
-          When money comes from accounts rather than work, a different family of 1099s reports it.
-          These are not self-employment. No Schedule C.
+          {t('pathD.intro')}
         </p>
       </div>
 
@@ -1096,8 +1106,8 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
           {/* Account Source */}
           <FlowNode
             icon={<Building className="w-6 h-6" />}
-            title="Account"
-            description="Bank, brokerage, retirement account"
+            title={t('pathD.flow.account.title')}
+            description={t('pathD.flow.account.desc')}
             color="sand"
           />
 
@@ -1106,8 +1116,8 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
           {/* Distribution Type */}
           <FlowNode
             icon={<TrendingUp className="w-6 h-6" />}
-            title="You receive..."
-            description="Distribution, interest, dividend, or proceeds from a sale"
+            title={t('pathD.flow.receive.title')}
+            description={t('pathD.flow.receive.desc')}
             color="sand"
           />
 
@@ -1119,8 +1129,8 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-sand-200 text-sand-700 mb-4">
                 <FileText className="w-8 h-8" />
               </div>
-              <h3 className="text-xl font-serif text-ink-800 mb-2">Form you receive</h3>
-              <p className="text-sm text-ink-500">Each type of income has its own 1099</p>
+              <h3 className="text-xl font-serif text-ink-800 mb-2">{t('pathD.flow.formsTitle')}</h3>
+              <p className="text-sm text-ink-500">{t('pathD.flow.formsSubtitle')}</p>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
@@ -1129,8 +1139,8 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
                   <span className="font-mono font-medium text-sand-700 bg-sand-100 px-2 py-0.5 rounded text-sm">1099-INT</span>
                 </div>
                 <div className="text-sm text-ink-600 mb-3">
-                  <div className="font-medium text-ink-800 mb-1">Interest income</div>
-                  <div className="text-ink-500">Bank accounts, savings, bonds</div>
+                  <div className="font-medium text-ink-800 mb-1">{t('pathD.flow.intLabel')}</div>
+                  <div className="text-ink-500">{t('pathD.flow.intSublabel')}</div>
                 </div>
                 <Form1099INTAnatomy />
               </div>
@@ -1140,8 +1150,8 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
                   <span className="font-mono font-medium text-sand-700 bg-sand-100 px-2 py-0.5 rounded text-sm">1099-DIV</span>
                 </div>
                 <div className="text-sm text-ink-600 mb-3">
-                  <div className="font-medium text-ink-800 mb-1">Dividends</div>
-                  <div className="text-ink-500">Stocks, mutual funds</div>
+                  <div className="font-medium text-ink-800 mb-1">{t('pathD.flow.divLabel')}</div>
+                  <div className="text-ink-500">{t('pathD.flow.divSublabel')}</div>
                 </div>
                 <Form1099DIVAnatomy />
               </div>
@@ -1151,8 +1161,8 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
                   <span className="font-mono font-medium text-sand-700 bg-sand-100 px-2 py-0.5 rounded text-sm">1099-B</span>
                 </div>
                 <div className="text-sm text-ink-600 mb-3">
-                  <div className="font-medium text-ink-800 mb-1">Sale proceeds</div>
-                  <div className="text-ink-500">Stocks, bonds, crypto sales</div>
+                  <div className="font-medium text-ink-800 mb-1">{t('pathD.flow.bLabel')}</div>
+                  <div className="text-ink-500">{t('pathD.flow.bSublabel')}</div>
                 </div>
                 <Form1099BAnatomy />
               </div>
@@ -1162,8 +1172,8 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
                   <span className="font-mono font-medium text-sand-700 bg-sand-100 px-2 py-0.5 rounded text-sm">1099-R</span>
                 </div>
                 <div className="text-sm text-ink-600 mb-3">
-                  <div className="font-medium text-ink-800 mb-1">Retirement distributions</div>
-                  <div className="text-ink-500">401(k), IRA, pension</div>
+                  <div className="font-medium text-ink-800 mb-1">{t('pathD.flow.rLabel')}</div>
+                  <div className="text-ink-500">{t('pathD.flow.rSublabel')}</div>
                 </div>
                 <Form1099RAnatomy />
               </div>
@@ -1175,31 +1185,31 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
           {/* Where They Land */}
           <div className="p-8 border-t border-ink-100 bg-gradient-to-br from-steel-50 to-sage-50">
             <div className="text-center mb-6">
-              <h3 className="text-xl font-serif text-ink-800 mb-2">Each lands on a different part of the return</h3>
-              <p className="text-sm text-ink-500">Usually no Schedule C</p>
+              <h3 className="text-xl font-serif text-ink-800 mb-2">{t('pathD.flow.landsTitle')}</h3>
+              <p className="text-sm text-ink-500">{t('pathD.flow.landsSubtitle')}</p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-4">
               <div className="bg-white rounded-xl p-4 border border-steel-200 text-center">
                 <div className="font-mono text-sm text-steel-600 mb-2">1099-INT / 1099-DIV</div>
                 <div className="text-lg font-medium text-ink-800 mb-1">Schedule B</div>
-                <div className="text-xs text-ink-400 mb-3">or directly on 1040 if under threshold</div>
+                <div className="text-xs text-ink-400 mb-3">{t('pathD.flow.scheduleBNote')}</div>
                 <div className="bg-cream-50 rounded-lg p-2 text-xs text-ink-600">
-                  Schedule B: Interest & Ordinary Dividends
+                  {t('pathD.flow.scheduleBChip')}
                 </div>
               </div>
               <div className="bg-white rounded-xl p-4 border border-steel-200 text-center">
                 <div className="font-mono text-sm text-steel-600 mb-2">1099-B</div>
-                <div className="text-lg font-medium text-ink-800 mb-1">Schedule D</div>
-                <div className="text-xs text-ink-400 mb-3">capital gains & losses</div>
+                <div className="text-lg font-medium text-ink-800 mb-1">{t('pathD.flow.bLands')}</div>
+                <div className="text-xs text-ink-400 mb-3">{t('pathD.flow.bLandsNote')}</div>
                 <div className="bg-cream-50 rounded-lg p-2 text-xs text-ink-600">
-                  Schedule D: Capital Gains & Losses
+                  {t('pathD.flow.scheduleDChip')}
                 </div>
               </div>
               <div className="bg-white rounded-xl p-4 border border-steel-200 text-center">
                 <div className="font-mono text-sm text-steel-600 mb-2">1099-R</div>
-                <div className="text-lg font-medium text-ink-800 mb-1">Form 1040</div>
-                <div className="text-xs text-ink-400">lines for pensions/IRAs</div>
+                <div className="text-lg font-medium text-ink-800 mb-1">{t('pathD.flow.rLands')}</div>
+                <div className="text-xs text-ink-400">{t('pathD.flow.rLandsNote')}</div>
               </div>
             </div>
           </div>
@@ -1212,18 +1222,17 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
                   <div className="w-14 h-14 rounded-xl bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-2">
                     <X className="w-7 h-7" />
                   </div>
-                  <div className="text-sm font-medium text-ink-800">None are Schedule C</div>
+                  <div className="text-sm font-medium text-ink-800">{t('pathD.flow.noScheduleC')}</div>
                 </div>
                 <div className="text-center">
                   <div className="w-14 h-14 rounded-xl bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-2">
                     <X className="w-7 h-7" />
                   </div>
-                  <div className="text-sm font-medium text-ink-800">None trigger SE tax</div>
+                  <div className="text-sm font-medium text-ink-800">{t('pathD.flow.noSETax')}</div>
                 </div>
               </div>
               <p className="text-center text-sm text-ink-600 leading-relaxed">
-                These forms report investment and account income: money from accounts, not from your work.
-                No self-employment tax. No quarterly payments needed.
+                {t('pathD.flow.passive')}
               </p>
             </div>
           </div>
@@ -1231,16 +1240,16 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
       </div>
 
       <InsightBox
-        title="The important distinction"
-        content="These 1099s report investment and account income: interest, dividends, capital gains, retirement. They are NOT the same as 1099-NEC which reports self-employment income. Different forms. Different lines on your return. Different tax treatment."
+        title={t('pathD.insight.title')}
+        content={t('pathD.insight.content')}
       />
 
       <div className="mt-8 p-4 bg-steel-50 rounded-lg">
         <p className="text-sm text-ink-600">
           <HelpCircle className="w-4 h-4 inline mr-2 -mt-0.5" />
-          Confused by all the 1099s? You're not alone.{' '}
-          <button onClick={() => onNavigate('form1099Tree')} className="text-link">
-            See the complete 1099 family tree
+          {t('pathD.confused')}{' '}
+          <button onClick={() => onNavigate('form1099Tree', 'int')} className="text-link">
+            {t('pathD.familyTreeLink')}
           </button>
         </p>
       </div>
@@ -1248,100 +1257,124 @@ function InvestmentRoadmap({ onNavigate }: { onNavigate: (view: ViewState) => vo
   );
 }
 
-function Form1099Tree({ onNavigate }: { onNavigate: (view: ViewState) => void }) {
+function Form1099Tree({
+  onNavigate,
+  backTo = 'entry',
+  initialForm = 'nec',
+}: {
+  onNavigate: (view: ViewState) => void;
+  backTo?: ViewState;
+  initialForm?: string;
+}) {
   const { t } = useTranslation();
-  const [selectedForm, setSelectedForm] = useState<string | null>('nec');
+  const [selectedForm, setSelectedForm] = useState<string | null>(initialForm);
 
-  const formTree = [
+  const formTree: Array<{
+    id: string;
+    category: string;
+    forms: Array<{
+      id: string;
+      name: string;
+      fullName: string;
+      scheduleC: boolean | 'Usually' | 'Depends';
+      description: string;
+      landingSpot: string;
+      taxNotes: string;
+    }>;
+  }> = [
     {
-      category: 'Self-Employment',
+      id: 'selfEmployment',
+      category: t('family1099.categories.selfEmployment'),
       forms: [
         {
           id: 'nec',
           name: '1099-NEC',
-          fullName: 'Nonemployee Compensation',
+          fullName: t('family1099.forms.nec.fullName'),
           scheduleC: true,
-          description: 'Reports payments to contractors, freelancers, and non-employees. This is the modern form for what used to be Box 7 of 1099-MISC.',
+          description: t('family1099.forms.nec.description'),
           landingSpot: t('family1099.forms.nec.landingSpot'),
-          taxNotes: 'Self-employment tax (Schedule SE) applies.',
+          taxNotes: t('family1099.forms.nec.taxNotes'),
         },
         {
           id: 'k',
           name: '1099-K',
-          fullName: 'Payment Card and Third Party Network Transactions',
+          fullName: t('family1099.forms.k.fullName'),
           scheduleC: 'Usually',
-          description: 'Reports payments received through payment apps (Venmo, PayPal) and platforms. Thresholds are changing.',
-          landingSpot: 'Often Schedule C. Sometimes just gross receipts.',
-          taxNotes: 'May indicate self-employment income. Context matters.',
+          description: t('family1099.forms.k.description'),
+          landingSpot: t('family1099.forms.k.landingSpot'),
+          taxNotes: t('family1099.forms.k.taxNotes'),
         },
       ],
     },
     {
-      category: 'Other Income (Not Self-Employment)',
+      id: 'otherIncome',
+      category: t('family1099.categories.otherIncome'),
       forms: [
         {
           id: 'misc',
           name: '1099-MISC',
-          fullName: 'Miscellaneous Income',
+          fullName: t('family1099.forms.misc.fullName'),
           scheduleC: 'Depends',
-          description: 'Reports rents, royalties, prizes, awards, medical payments, and other income types. Box 7 used to be for self-employment; that moved to 1099-NEC.',
-          landingSpot: 'Depends on box. Rents → Schedule E. Royalties → Schedule E.',
-          taxNotes: 'Not all 1099-MISC = Schedule C. Box matters.',
+          description: t('family1099.forms.misc.description'),
+          landingSpot: t('family1099.forms.misc.landingSpot'),
+          taxNotes: t('family1099.forms.misc.taxNotes'),
         },
         {
           id: 'g',
           name: '1099-G',
-          fullName: 'Certain Government Payments',
+          fullName: t('family1099.forms.g.fullName'),
           scheduleC: false,
-          description: 'Reports government payments including unemployment compensation, state and local tax refunds, and other government payments such as agricultural payments.',
-          landingSpot: 'Form 1040, Schedule 1 (unemployment). State refunds on Schedule 1 if previously deducted.',
-          taxNotes: 'Unemployment is fully taxable as ordinary income. State tax refunds are taxable only if you deducted state taxes in the prior year.',
+          description: t('family1099.forms.g.description'),
+          landingSpot: t('family1099.forms.g.landingSpot'),
+          taxNotes: t('family1099.forms.g.taxNotes'),
         },
       ],
     },
     {
-      category: 'Investment, Interest, Passive Income',
+      id: 'investment',
+      category: t('family1099.categories.investment'),
       forms: [
         {
           id: 'int',
           name: '1099-INT',
-          fullName: 'Interest Income',
+          fullName: t('family1099.forms.int.fullName'),
           scheduleC: false,
-          description: 'Bank interest, savings bonds, loans you made.',
-          landingSpot: 'Form 1040 Schedule B',
-          taxNotes: 'Ordinary income tax. No self-employment tax.',
+          description: t('family1099.forms.int.description'),
+          landingSpot: t('family1099.forms.int.landingSpot'),
+          taxNotes: t('family1099.forms.int.taxNotes'),
         },
         {
           id: 'div',
           name: '1099-DIV',
-          fullName: 'Dividends and Distributions',
+          fullName: t('family1099.forms.div.fullName'),
           scheduleC: false,
-          description: 'Stock and mutual fund dividends.',
-          landingSpot: 'Form 1040 Schedule B',
-          taxNotes: 'Qualified dividends have lower tax rates.',
+          description: t('family1099.forms.div.description'),
+          landingSpot: t('family1099.forms.div.landingSpot'),
+          taxNotes: t('family1099.forms.div.taxNotes'),
         },
         {
           id: 'b',
           name: '1099-B',
-          fullName: 'Proceeds from Broker Transactions',
+          fullName: t('family1099.forms.b.fullName'),
           scheduleC: false,
-          description: 'Stock, bond, mutual fund sales. Also crypto from some platforms.',
-          landingSpot: 'Form 8949 → Schedule D',
-          taxNotes: 'Capital gains tax. Short-term vs long-term.',
+          description: t('family1099.forms.b.description'),
+          landingSpot: t('family1099.forms.b.landingSpot'),
+          taxNotes: t('family1099.forms.b.taxNotes'),
         },
       ],
     },
     {
-      category: 'Retirement',
+      id: 'retirement',
+      category: t('family1099.categories.retirement'),
       forms: [
         {
           id: 'r',
           name: '1099-R',
-          fullName: 'Distributions from Pensions, Annuities, IRAs',
+          fullName: t('family1099.forms.r.fullName'),
           scheduleC: false,
-          description: '401(k), IRA, pension, and other retirement plan distributions.',
-          landingSpot: 'Form 1040 Lines 5a/5b',
-          taxNotes: 'May be taxable, partially taxable, or nontaxable.',
+          description: t('family1099.forms.r.description'),
+          landingSpot: t('family1099.forms.r.landingSpot'),
+          taxNotes: t('family1099.forms.r.taxNotes'),
         },
       ],
     },
@@ -1351,22 +1384,24 @@ function Form1099Tree({ onNavigate }: { onNavigate: (view: ViewState) => void })
 
   return (
     <div className="animate-fade-in max-w-5xl mx-auto">
-      <BackButton onClick={() => onNavigate('entry')} />
+      <BackButton
+        onClick={() => onNavigate(backTo)}
+        label={backTo === 'entry' ? undefined : t('common.back')}
+      />
 
       <div className="mb-12">
         <h1 className="text-3xl md:text-4xl font-serif text-ink-900 mb-6">
-          The 1099 Family Tree
+          {t('family1099.header')}
         </h1>
         <p className="text-lg text-ink-600 leading-relaxed max-w-3xl">
-          "1099" is a family of information returns, not a single form.
-          Each reports different types of income and lands on different parts of your return.
+          {t('family1099.intro')}
         </p>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2">
           {formTree.map((category) => (
-            <div key={category.category} className="mb-8">
+            <div key={category.id} className="mb-8">
               <h2 className="text-sm font-medium text-ink-500 uppercase tracking-wide mb-3">
                 {category.category}
               </h2>
@@ -1388,17 +1423,17 @@ function Form1099Tree({ onNavigate }: { onNavigate: (view: ViewState) => void })
                           </span>
                           {form.scheduleC === true && (
                             <span className="text-xs bg-sage-100 text-sage-700 px-2 py-0.5 rounded-full">
-                              Schedule C
+                              {t('family1099.scheduleC')}
                             </span>
                           )}
                           {form.scheduleC === 'Usually' && (
                             <span className="text-xs bg-sand-100 text-sand-700 px-2 py-0.5 rounded-full">
-                              Usually Schedule C
+                              {t('family1099.usuallyScheduleC')}
                             </span>
                           )}
                           {form.scheduleC === 'Depends' && (
                             <span className="text-xs bg-steel-100 text-steel-700 px-2 py-0.5 rounded-full">
-                              Depends on box
+                              {t('family1099.dependsOnBox')}
                             </span>
                           )}
                         </div>
@@ -1417,11 +1452,11 @@ function Form1099Tree({ onNavigate }: { onNavigate: (view: ViewState) => void })
                         <p className="text-ink-600 mb-4">{form.description}</p>
                         <div className="space-y-3">
                           <div>
-                            <h4 className="text-sm font-medium text-ink-500 mb-1">Where it lands</h4>
+                            <h4 className="text-sm font-medium text-ink-500 mb-1">{t('family1099.sidePanel.whereItLands')}</h4>
                             <p className="text-ink-700">{form.landingSpot}</p>
                           </div>
                           <div>
-                            <h4 className="text-sm font-medium text-ink-500 mb-1">Tax notes</h4>
+                            <h4 className="text-sm font-medium text-ink-500 mb-1">{t('family1099.sidePanel.taxNotes')}</h4>
                             <p className="text-ink-700">{form.taxNotes}</p>
                           </div>
                         </div>
@@ -1449,13 +1484,13 @@ function Form1099Tree({ onNavigate }: { onNavigate: (view: ViewState) => void })
 
               <div className="space-y-4">
                 <div>
-                  <h4 className="text-sm font-medium text-ink-500 mb-1">Where it lands</h4>
+                  <h4 className="text-sm font-medium text-ink-500 mb-1">{t('family1099.sidePanel.whereItLands')}</h4>
                   <p className="text-ink-700">
                     {allForms.find(f => f.id === selectedForm)?.landingSpot}
                   </p>
                 </div>
                 <div>
-                  <h4 className="text-sm font-medium text-ink-500 mb-1">Tax notes</h4>
+                  <h4 className="text-sm font-medium text-ink-500 mb-1">{t('family1099.sidePanel.taxNotes')}</h4>
                   <p className="text-ink-700">
                     {allForms.find(f => f.id === selectedForm)?.taxNotes}
                   </p>
@@ -1465,7 +1500,7 @@ function Form1099Tree({ onNavigate }: { onNavigate: (view: ViewState) => void })
           ) : (
             <div className="bg-steel-50 rounded-2xl p-6 text-center">
               <p className="text-ink-500">
-                Select a form to see details
+                {t('family1099.sidePanel.selectPrompt')}
               </p>
             </div>
           )}
@@ -1473,137 +1508,108 @@ function Form1099Tree({ onNavigate }: { onNavigate: (view: ViewState) => void })
       </div>
 
       <InsightBox
-        title="The biggest misconception"
-        content="'I got a 1099, so I'm self-employed.' Not necessarily. 1099-INT, 1099-DIV, 1099-B, and 1099-R report investment and account income, not self-employment. Only certain 1099s connect to Schedule C."
+        title={t('family1099.insight.title')}
+        content={t('family1099.insight.content')}
       />
     </div>
   );
 }
 
-function ScheduleCView({ onNavigate }: { onNavigate: (view: ViewState) => void }) {
+function ScheduleCView({
+  onNavigate,
+  backTo = 'entry',
+}: {
+  onNavigate: (view: ViewState) => void;
+  backTo?: ViewState;
+}) {
+  const { t } = useTranslation();
   const [expandedSection, setExpandedSection] = useState<string | null>('what');
+
+  const sections: Array<{ id: string; title: string; body: string; items: string[]; footer: string }> = [
+    {
+      id: 'what',
+      title: t('scheduleCView.sections.what.title'),
+      body: t('scheduleCView.sections.what.body'),
+      items: t('scheduleCView.sections.what.items', { returnObjects: true }) as string[],
+      footer: t('scheduleCView.sections.what.footer'),
+    },
+    {
+      id: 'when',
+      title: t('scheduleCView.sections.when.title'),
+      body: t('scheduleCView.sections.when.body'),
+      items: t('scheduleCView.sections.when.items', { returnObjects: true }) as string[],
+      footer: t('scheduleCView.sections.when.footer'),
+    },
+    {
+      id: 'line',
+      title: t('scheduleCView.sections.line.title'),
+      body: t('scheduleCView.sections.line.body'),
+      items: t('scheduleCView.sections.line.items', { returnObjects: true }) as string[],
+      footer: t('scheduleCView.sections.line.footer'),
+    },
+    {
+      id: 'expenses',
+      title: t('scheduleCView.sections.expenses.title'),
+      body: t('scheduleCView.sections.expenses.body'),
+      items: t('scheduleCView.sections.expenses.items', { returnObjects: true }) as string[],
+      footer: t('scheduleCView.sections.expenses.footer'),
+    },
+    {
+      id: 'selfemp',
+      title: t('scheduleCView.sections.selfemp.title'),
+      body: t('scheduleCView.sections.selfemp.body'),
+      items: t('scheduleCView.sections.selfemp.items', { returnObjects: true }) as string[],
+      footer: t('scheduleCView.sections.selfemp.footer'),
+    },
+  ];
 
   return (
     <div className="animate-fade-in max-w-3xl mx-auto">
-      <BackButton onClick={() => onNavigate('entry')} />
+      <BackButton
+        onClick={() => onNavigate(backTo)}
+        label={backTo === 'entry' ? undefined : t('common.back')}
+      />
 
       <div className="mb-12">
         <div className="inline-flex items-center gap-2 text-sm text-sage-600 mb-4 bg-sage-50 px-4 py-2 rounded-full">
           <FileText className="w-4 h-4" />
-          Schedule C
+          {t('scheduleCView.badge')}
         </div>
         <h1 className="text-3xl md:text-4xl font-serif text-ink-900 mb-6">
-          The quiet bridge between side work and business
+          {t('scheduleCView.header')}
         </h1>
         <p className="text-lg text-ink-600 leading-relaxed">
-          Schedule C is where the IRS asks you to describe your profit-seeking activity.
-          It's where "I do some work on the side" becomes visible as a business.
+          {t('scheduleCView.intro')}
         </p>
       </div>
 
       <div className="space-y-4 mb-12">
-        <ExpandableSection
-          id="what"
-          title="What is Schedule C?"
-          expanded={expandedSection === 'what'}
-          onToggle={() => setExpandedSection(expandedSection === 'what' ? null : 'what')}
-        >
-          <p className="text-ink-600 mb-4">
-            Schedule C is "Profit or Loss From Business (Sole Proprietorship)." It's a form where you report:
-          </p>
-          <ul className="list-disc list-inside space-y-2 text-ink-600 ml-2">
-            <li>All income from your self-employment or freelance work</li>
-            <li>All ordinary and necessary business expenses</li>
-            <li>The resulting net profit or loss</li>
-          </ul>
-          <p className="text-ink-600 mt-4">
-            The net profit flows to your Form 1040 as income.
-          </p>
-        </ExpandableSection>
-
-        <ExpandableSection
-          id="when"
-          title="When does Schedule C appear?"
-          expanded={expandedSection === 'when'}
-          onToggle={() => setExpandedSection(expandedSection === 'when' ? null : 'when')}
-        >
-          <p className="text-ink-600 mb-4">
-            Schedule C applies when:
-          </p>
-          <ul className="list-disc list-inside space-y-2 text-ink-600 ml-2">
-            <li>You're self-employed (freelancer, contractor, consultant)</li>
-            <li>You have a sole proprietorship</li>
-            <li>You're a single-member LLC taxed as a disregarded entity</li>
-            <li>You have a side business or gig work</li>
-          </ul>
-          <p className="text-ink-600 mt-4">
-            Income type matters more than amount. If you earned $600 doing freelance graphic design, that's Schedule C. If you earned $600 in stock dividends, that's not Schedule C.
-          </p>
-        </ExpandableSection>
-
-        <ExpandableSection
-          id="line"
-          title="The line between side income and business"
-          expanded={expandedSection === 'line'}
-          onToggle={() => setExpandedSection(expandedSection === 'line' ? null : 'line')}
-        >
-          <p className="text-ink-600 mb-4">
-            From a tax perspective, there isn't a bright line. The IRS looks at whether you're:
-          </p>
-          <ul className="list-disc list-inside space-y-2 text-ink-600 ml-2">
-            <li>Operating with a profit motive (not just a hobby)</li>
-            <li>Engaged in the activity regularly and continuously</li>
-            <li>Depending on the income</li>
-          </ul>
-          <p className="text-ink-600 mt-4">
-            You don't need an LLC, registered business name, or separate bank account to have Schedule C income. The form is filed based on how you earned the money, not how you're organized.
-          </p>
-        </ExpandableSection>
-
-        <ExpandableSection
-          id="expenses"
-          title="What expenses can you deduct?"
-          expanded={expandedSection === 'expenses'}
-          onToggle={() => setExpandedSection(expandedSection === 'expenses' ? null : 'expenses')}
-        >
-          <p className="text-ink-600 mb-4">
-            Ordinary and necessary business expenses. Common examples:
-          </p>
-          <ul className="list-disc list-inside space-y-2 text-ink-600 ml-2">
-            <li>Software, subscriptions, tools for your work</li>
-            <li>Home office (portion of rent/mortgage, utilities)</li>
-            <li>Travel, mileage, meals (partial)</li>
-            <li>Professional development, books, courses</li>
-            <li>Advertising, professional services</li>
-          </ul>
-          <p className="text-ink-600 mt-4">
-            Record-keeping matters. The IRS can disallow deductions without documentation.
-          </p>
-        </ExpandableSection>
-
-        <ExpandableSection
-          id="selfemp"
-          title="Self-employment tax"
-          expanded={expandedSection === 'selfemp'}
-          onToggle={() => setExpandedSection(expandedSection === 'selfemp' ? null : 'selfemp')}
-        >
-          <p className="text-ink-600 mb-4">
-            When you have Schedule C net profit, Schedule SE follows. This is where you calculate:
-          </p>
-          <ul className="list-disc list-inside space-y-2 text-ink-600 ml-2">
-            <li>Social Security tax: 12.4%</li>
-            <li>Medicare tax: 2.9%</li>
-            <li>Additional Medicare: 0.9% above $200k ($250k joint)</li>
-          </ul>
-          <p className="text-ink-600 mt-4">
-            As an employee, your employer paid half. When you're self-employed, you pay both halves, but you can deduct half on your 1040.
-          </p>
-        </ExpandableSection>
+        {sections.map((section) => (
+          <ExpandableSection
+            key={section.id}
+            id={section.id}
+            title={section.title}
+            expanded={expandedSection === section.id}
+            onToggle={() => setExpandedSection(expandedSection === section.id ? null : section.id)}
+          >
+            <p className="text-ink-600 mb-4">
+              {section.body}
+            </p>
+            <ul className="list-disc list-inside space-y-2 text-ink-600 ml-2">
+              {section.items.map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
+            </ul>
+            <p className="text-ink-600 mt-4">
+              {section.footer}
+            </p>
+          </ExpandableSection>
+        ))}
       </div>
 
       <InsightBox
-        title="Schedule C is descriptive, not prescriptive"
-        content="It doesn't create a business. It reports one that already exists because of how you're earning. You don't opt into Schedule C; the nature of your income determines whether it applies."
+        title={t('scheduleCView.insight.title')}
+        content={t('scheduleCView.insight.content')}
       />
     </div>
   );
@@ -2500,7 +2506,7 @@ function Form1099NECAnatomy() {
     {
       box: 'Box 6',
       label: t('anatomy.1099nec.box6.label'),
-      value: 'FL / N/A',
+      value: 'PA / 12-3456789',
       desc: t('anatomy.1099nec.box6.desc'),
       where: t('anatomy.1099nec.box6.where'),
     },
@@ -2658,43 +2664,44 @@ function Form1099KAnatomy() {
 }
 
 function Form1099BAnatomy() {
+  const { t } = useTranslation();
   const [activeTip, setActiveTip] = useState<string | null>(null);
 
   const boxes: FormBoxData[] = [
     {
       box: 'Box 1a',
-      label: 'Description of property',
+      label: t('anatomy.1099b.box1a.label'),
       value: '100 sh XYZ Corp',
-      desc: 'What was sold: typically the security name and number of shares, units of crypto, or description of property.',
-      where: 'Schedule D, Part I or Part II (description column)',
+      desc: t('anatomy.1099b.box1a.desc'),
+      where: t('anatomy.1099b.box1a.where'),
     },
     {
       box: 'Box 1c',
-      label: 'Date sold or disposed',
-      value: '08/14/2024',
-      desc: 'The date of the sale. Combined with the purchase date, this determines whether the gain or loss is short-term (held 1 year or less) or long-term (held more than 1 year).',
-      where: 'Schedule D: determines which section (short vs. long-term) and applicable tax rate',
+      label: t('anatomy.1099b.box1c.label'),
+      value: '08/14/2026',
+      desc: t('anatomy.1099b.box1c.desc'),
+      where: t('anatomy.1099b.box1c.where'),
     },
     {
       box: 'Box 1d',
-      label: 'Proceeds',
+      label: t('anatomy.1099b.box1d.label'),
       value: '$4,820.00',
-      desc: 'The amount you received from the sale: your gross selling price. Gain or loss = Proceeds (Box 1d) minus Basis (Box 1e). If Box 1e is blank, you must determine your own cost basis.',
-      where: 'Schedule D, Proceeds column → Form 8949 if adjustments needed',
+      desc: t('anatomy.1099b.box1d.desc'),
+      where: t('anatomy.1099b.box1d.where'),
     },
     {
       box: 'Box 1e',
-      label: 'Cost or other basis',
+      label: t('anatomy.1099b.box1e.label'),
       value: '$3,100.00',
-      desc: 'What you originally paid for the asset (purchase price + commissions). If this box is blank or shows $0, the broker did not have basis information on file. You must look up your original purchase price and report the correct basis yourself.',
-      where: 'Schedule D, Cost/Basis column: subtracted from Box 1d to get your gain or loss',
+      desc: t('anatomy.1099b.box1e.desc'),
+      where: t('anatomy.1099b.box1e.where'),
     },
     {
       box: 'Box 2',
-      label: 'Type of gain or loss',
-      value: 'Long-term',
-      desc: 'Short-term = held 1 year or less → taxed at ordinary income rates. Long-term = held more than 1 year → taxed at preferential capital gains rates (0%, 15%, or 20% depending on income).',
-      where: 'Schedule D, Part I (short-term) or Part II (long-term)',
+      label: t('anatomy.1099b.box2.label'),
+      value: t('anatomy.1099b.box2.value'),
+      desc: t('anatomy.1099b.box2.desc'),
+      where: t('anatomy.1099b.box2.where'),
     },
   ];
 
@@ -2702,12 +2709,12 @@ function Form1099BAnatomy() {
 
   return (
     <div className="mt-4">
-      <p className="text-xs text-ink-500 mb-3">Hover or focus any box to see what it reports and where it lands.</p>
+      <p className="text-xs text-ink-500 mb-3">{t('anatomy.hoverPrompt')}</p>
 
       <div className="bg-cream-50 rounded-xl border-2 border-sand-200 overflow-hidden mb-4">
         <div className="bg-sand-50 px-4 py-3 border-b border-sand-200 flex justify-between items-baseline">
-          <span className="text-sm font-medium text-ink-700">1099-B · Proceeds from Broker Transactions</span>
-          <span className="text-xs text-ink-400">From your brokerage</span>
+          <span className="text-sm font-medium text-ink-700">{t('anatomy.1099b.formTitle')}</span>
+          <span className="text-xs text-ink-400">{t('anatomy.1099b.arrivesBy')}</span>
         </div>
 
         <div className="grid grid-cols-2 divide-x divide-sand-200">
@@ -2731,7 +2738,7 @@ function Form1099BAnatomy() {
 
       <div className="bg-sand-50 rounded-xl p-4 border border-sand-200">
         {!activeTip ? (
-          <p className="text-sm text-ink-400 italic text-center py-4">Hover or focus a box above</p>
+          <p className="text-sm text-ink-400 italic text-center py-4">{t('anatomy.hoverCta')}</p>
         ) : activeTipData ? (
           <div className="space-y-3">
             <div className="text-xs font-medium text-sand-600 uppercase tracking-wide">
@@ -2739,7 +2746,7 @@ function Form1099BAnatomy() {
             </div>
             <p className="text-sm text-ink-700 leading-relaxed">{activeTipData.desc}</p>
             <div className="pt-3 border-t border-sand-200">
-              <div className="text-xs font-medium text-sand-700 uppercase tracking-wide mb-1">Where it lands</div>
+              <div className="text-xs font-medium text-sand-700 uppercase tracking-wide mb-1">{t('anatomy.whereItLands')}</div>
               <p className="text-sm text-ink-600">{activeTipData.where}</p>
             </div>
           </div>
@@ -2756,31 +2763,31 @@ function Form1099RAnatomy() {
   const boxes: FormBoxData[] = [
     {
       box: 'Box 1',
-      label: 'Gross distribution',
+      label: t('anatomy.1099r.box1.label'),
       value: '$12,000.00',
-      desc: 'Total amount distributed from your retirement account before any withholding or taxes. This is the full amount that left the account.',
-      where: 'Form 1040, Line 5a (pension/annuity total): Box 2a is the taxable portion',
+      desc: t('anatomy.1099r.box1.desc'),
+      where: t('anatomy.1099r.box1.where'),
     },
     {
       box: 'Box 2a',
-      label: 'Taxable amount',
+      label: t('anatomy.1099r.box2a.label'),
       value: '$12,000.00',
-      desc: 'The portion of the distribution subject to income tax. Usually equals Box 1 for traditional 401(k) and IRA distributions. May be less than Box 1 if you made after-tax (non-deductible) contributions.',
-      where: 'Form 1040, Line 5b (pension/annuity taxable amount) → added to ordinary income',
+      desc: t('anatomy.1099r.box2a.desc'),
+      where: t('anatomy.1099r.box2a.where'),
     },
     {
       box: 'Box 4',
-      label: 'Federal income tax withheld',
+      label: t('anatomy.1099r.box4.label'),
       value: '$2,400.00',
       desc: t('anatomy.1099r.box4.desc'),
-      where: 'Form 1040, Line 25b (federal tax withheld): reduces what you owe at filing',
+      where: t('anatomy.1099r.box4.where'),
     },
     {
       box: 'Box 7',
-      label: 'Distribution code(s)',
+      label: t('anatomy.1099r.box7.label'),
       value: '1',
-      desc: 'The most important box on the form, even though it is just a letter or number. Code 1 = early distribution (under 59½), may trigger 10% penalty. Code 2 = early, exception applies. Code 7 = normal distribution (59½ or older). Code G = direct rollover (not taxable). The code determines whether you owe a penalty.',
-      where: 'Determines Form 5329 (additional taxes): penalty applies if Code 1 with no exception',
+      desc: t('anatomy.1099r.box7.desc'),
+      where: t('anatomy.1099r.box7.where'),
     },
   ];
 
@@ -2788,12 +2795,12 @@ function Form1099RAnatomy() {
 
   return (
     <div className="mt-4">
-      <p className="text-xs text-ink-500 mb-3">Hover or focus any box to see what it reports and where it lands.</p>
+      <p className="text-xs text-ink-500 mb-3">{t('anatomy.hoverPrompt')}</p>
 
       <div className="bg-cream-50 rounded-xl border-2 border-sand-200 overflow-hidden mb-4">
         <div className="bg-sand-50 px-4 py-3 border-b border-sand-200 flex justify-between items-baseline">
-          <span className="text-sm font-medium text-ink-700">1099-R · Distributions from Retirement Plans</span>
-          <span className="text-xs text-ink-400">From your plan administrator</span>
+          <span className="text-sm font-medium text-ink-700">{t('anatomy.1099r.formTitle')}</span>
+          <span className="text-xs text-ink-400">{t('anatomy.1099r.arrivesBy')}</span>
         </div>
 
         <div className="grid grid-cols-2 divide-x divide-sand-200">
@@ -2817,7 +2824,7 @@ function Form1099RAnatomy() {
 
       <div className="bg-sand-50 rounded-xl p-4 border border-sand-200">
         {!activeTip ? (
-          <p className="text-sm text-ink-400 italic text-center py-4">Hover or focus a box above</p>
+          <p className="text-sm text-ink-400 italic text-center py-4">{t('anatomy.hoverCta')}</p>
         ) : activeTipData ? (
           <div className="space-y-3">
             <div className="text-xs font-medium text-sand-600 uppercase tracking-wide">
@@ -2825,7 +2832,7 @@ function Form1099RAnatomy() {
             </div>
             <p className="text-sm text-ink-700 leading-relaxed">{activeTipData.desc}</p>
             <div className="pt-3 border-t border-sand-200">
-              <div className="text-xs font-medium text-sand-700 uppercase tracking-wide mb-1">Where it lands</div>
+              <div className="text-xs font-medium text-sand-700 uppercase tracking-wide mb-1">{t('anatomy.whereItLands')}</div>
               <p className="text-sm text-ink-600">{activeTipData.where}</p>
             </div>
           </div>
@@ -2850,15 +2857,15 @@ function FormScheduleSEAnatomy() {
     },
     {
       id: 'adjustment',
-      label: '× 92.35%',
+      label: t('anatomy.scheduleSE.adjustment.label'),
       value: t('anatomy.scheduleSE.adjustment.value'),
       desc: t('anatomy.scheduleSE.adjustment.desc'),
       where: t('anatomy.scheduleSE.adjustment.where'),
     },
     {
       id: 'rate',
-      label: '× 15.3%',
-      value: '12.4% SS + 2.9% Medicare',
+      label: t('anatomy.scheduleSE.rate.label'),
+      value: t('anatomy.scheduleSE.rate.value'),
       desc: t('anatomy.scheduleSE.rate.desc'),
       where: t('anatomy.scheduleSE.rate.where'),
     },
@@ -2928,30 +2935,30 @@ function Form1099INTAnatomy() {
   const boxes: FormBoxData[] = [
     {
       box: 'Box 1',
-      label: 'Interest income',
+      label: t('anatomy.1099int.box1.label'),
       value: '$340.00',
-      desc: 'Total taxable interest earned from bank accounts, savings accounts, CDs, and bonds. If your total interest income from all sources is $1,500 or less, you can report it directly on Form 1040. If over $1,500, you must also complete Schedule B.',
-      where: 'Schedule B, Part I → Form 1040, Line 2b (taxable interest)',
+      desc: t('anatomy.1099int.box1.desc'),
+      where: t('anatomy.1099int.box1.where'),
     },
     {
       box: 'Box 2',
-      label: 'Early withdrawal penalty',
+      label: t('anatomy.1099int.box2.label'),
       value: '$28.00',
-      desc: 'Penalty you paid for withdrawing from a time deposit (like a CD) before maturity. Even though it reduces your actual return, you still report the full interest in Box 1, then deduct this penalty separately as an above-the-line adjustment.',
-      where: 'Schedule 1, Line 18 (Penalty on early withdrawal of savings): reduces your AGI',
+      desc: t('anatomy.1099int.box2.desc'),
+      where: t('anatomy.1099int.box2.where'),
     },
     {
       box: 'Box 3',
-      label: 'Interest on U.S. Savings Bonds and Treasury obligations',
+      label: t('anatomy.1099int.box3.label'),
       value: '$125.00',
-      desc: 'Interest from federal government securities: U.S. Savings Bonds (like Series EE or I), Treasury bills, notes, and bonds. This interest is exempt from state and local income tax, but is fully taxable for federal purposes.',
-      where: 'Form 1040, Line 2b (federal): exempt from state return',
+      desc: t('anatomy.1099int.box3.desc'),
+      where: t('anatomy.1099int.box3.where'),
     },
     {
       box: 'Box 4',
-      label: 'Federal income tax withheld',
+      label: t('anatomy.1099int.box4.label'),
       value: '$0.00',
-      desc: 'Backup withholding applied if your tax ID was missing or flagged. It is rare for most bank accounts, but if you see a non-zero amount, it means the bank has already sent that money to the IRS on your behalf.',
+      desc: t('anatomy.1099int.box4.desc'),
       where: t('anatomy.1099int.box4.where'),
     },
   ];
@@ -2960,12 +2967,12 @@ function Form1099INTAnatomy() {
 
   return (
     <div className="mt-4">
-      <p className="text-xs text-ink-500 mb-3">Hover or focus any box to see what it reports and where it lands.</p>
+      <p className="text-xs text-ink-500 mb-3">{t('anatomy.hoverPrompt')}</p>
 
       <div className="bg-cream-50 rounded-xl border-2 border-sand-200 overflow-hidden mb-4">
         <div className="bg-sand-50 px-4 py-3 border-b border-sand-200 flex justify-between items-baseline">
-          <span className="text-sm font-medium text-ink-700">1099-INT · Interest Income</span>
-          <span className="text-xs text-ink-400">From banks, CDs, bonds</span>
+          <span className="text-sm font-medium text-ink-700">{t('anatomy.1099int.formTitle')}</span>
+          <span className="text-xs text-ink-400">{t('anatomy.1099int.arrivesBy')}</span>
         </div>
 
         <div className="grid grid-cols-2 divide-x divide-sand-200">
@@ -2989,7 +2996,7 @@ function Form1099INTAnatomy() {
 
       <div className="bg-sand-50 rounded-xl p-4 border border-sand-200">
         {!activeTip ? (
-          <p className="text-sm text-ink-400 italic text-center py-4">Hover or focus a box above</p>
+          <p className="text-sm text-ink-400 italic text-center py-4">{t('anatomy.hoverCta')}</p>
         ) : activeTipData ? (
           <div className="space-y-3">
             <div className="text-xs font-medium text-sand-600 uppercase tracking-wide">
@@ -2997,7 +3004,7 @@ function Form1099INTAnatomy() {
             </div>
             <p className="text-sm text-ink-700 leading-relaxed">{activeTipData.desc}</p>
             <div className="pt-3 border-t border-sand-200">
-              <div className="text-xs font-medium text-sand-700 uppercase tracking-wide mb-1">Where it lands</div>
+              <div className="text-xs font-medium text-sand-700 uppercase tracking-wide mb-1">{t('anatomy.whereItLands')}</div>
               <p className="text-sm text-ink-600">{activeTipData.where}</p>
             </div>
           </div>
@@ -3014,30 +3021,30 @@ function Form1099DIVAnatomy() {
   const boxes: FormBoxData[] = [
     {
       box: 'Box 1a',
-      label: 'Total ordinary dividends',
+      label: t('anatomy.1099div.box1a.label'),
       value: '$820.00',
-      desc: 'All dividends received from stocks and mutual funds. This is your total dividend income, but not all of it is taxed the same way. Box 1b (below) shows the portion that qualifies for lower rates.',
-      where: 'Schedule B, Part II (if over $1,500 total) → Form 1040, Line 3b',
+      desc: t('anatomy.1099div.box1a.desc'),
+      where: t('anatomy.1099div.box1a.where'),
     },
     {
       box: 'Box 1b',
-      label: 'Qualified dividends',
+      label: t('anatomy.1099div.box1b.label'),
       value: '$680.00',
-      desc: 'The most misunderstood box on this form. Qualified dividends are a subset of Box 1a: they come from U.S. corporations (or qualifying foreign ones) and you held the stock long enough. They are taxed at preferential long-term capital gains rates (0%, 15%, or 20%) instead of your ordinary income tax rate. A dividend is not automatically qualified just because a company declared it.',
-      where: 'Form 1040, Line 3a: taxed at capital gains rates, not ordinary income rates',
+      desc: t('anatomy.1099div.box1b.desc'),
+      where: t('anatomy.1099div.box1b.where'),
     },
     {
       box: 'Box 2a',
-      label: 'Total capital gain distributions',
+      label: t('anatomy.1099div.box2a.label'),
       value: '$145.00',
-      desc: 'Gains distributed by mutual funds and ETFs from selling securities inside the fund during the year. You receive this even if you never sold your fund shares. Treated as long-term capital gain regardless of how long you held the fund.',
+      desc: t('anatomy.1099div.box2a.desc'),
       where: t('anatomy.1099div.box2a.where'),
     },
     {
       box: 'Box 4',
-      label: 'Federal income tax withheld',
+      label: t('anatomy.1099div.box4.label'),
       value: '$0.00',
-      desc: 'Backup withholding on dividends is rare for most investors. If non-zero, the brokerage sent this amount directly to the IRS and it counts as a tax payment you already made.',
+      desc: t('anatomy.1099div.box4.desc'),
       where: t('anatomy.1099div.box4.where'),
     },
   ];
@@ -3046,12 +3053,12 @@ function Form1099DIVAnatomy() {
 
   return (
     <div className="mt-4">
-      <p className="text-xs text-ink-500 mb-3">Hover or focus any box to see what it reports and where it lands.</p>
+      <p className="text-xs text-ink-500 mb-3">{t('anatomy.hoverPrompt')}</p>
 
       <div className="bg-cream-50 rounded-xl border-2 border-sand-200 overflow-hidden mb-4">
         <div className="bg-sand-50 px-4 py-3 border-b border-sand-200 flex justify-between items-baseline">
-          <span className="text-sm font-medium text-ink-700">1099-DIV · Dividends and Distributions</span>
-          <span className="text-xs text-ink-400">From your brokerage</span>
+          <span className="text-sm font-medium text-ink-700">{t('anatomy.1099div.formTitle')}</span>
+          <span className="text-xs text-ink-400">{t('anatomy.1099div.arrivesBy')}</span>
         </div>
 
         <div className="grid grid-cols-2 divide-x divide-sand-200">
@@ -3075,7 +3082,7 @@ function Form1099DIVAnatomy() {
 
       <div className="bg-sand-50 rounded-xl p-4 border border-sand-200">
         {!activeTip ? (
-          <p className="text-sm text-ink-400 italic text-center py-4">Hover or focus a box above</p>
+          <p className="text-sm text-ink-400 italic text-center py-4">{t('anatomy.hoverCta')}</p>
         ) : activeTipData ? (
           <div className="space-y-3">
             <div className="text-xs font-medium text-sand-600 uppercase tracking-wide">
@@ -3083,7 +3090,7 @@ function Form1099DIVAnatomy() {
             </div>
             <p className="text-sm text-ink-700 leading-relaxed">{activeTipData.desc}</p>
             <div className="pt-3 border-t border-sand-200">
-              <div className="text-xs font-medium text-sand-700 uppercase tracking-wide mb-1">Where it lands</div>
+              <div className="text-xs font-medium text-sand-700 uppercase tracking-wide mb-1">{t('anatomy.whereItLands')}</div>
               <p className="text-sm text-ink-600">{activeTipData.where}</p>
             </div>
           </div>
@@ -3100,50 +3107,51 @@ function RaiseVisualizer() {
   const [showBeforeAfter, setShowBeforeAfter] = useState(false);
   const [prevSalary, setPrevSalary] = useState(60000);
 
+  // Tax year 2026 federal income tax brackets (taxable income) and standard deductions.
   const taxBrackets = {
     single: [
-      { threshold: 0,      rate: 0.10, limit: 11925  },
-      { threshold: 11925,  rate: 0.12, limit: 48475  },
-      { threshold: 48475,  rate: 0.22, limit: 103350 },
-      { threshold: 103350, rate: 0.24, limit: 197300 },
-      { threshold: 197300, rate: 0.32, limit: 250525 },
-      { threshold: 250525, rate: 0.35, limit: 626350 },
-      { threshold: 626350, rate: 0.37, limit: Infinity },
+      { threshold: 0,       rate: 0.10, limit: 12400  },
+      { threshold: 12400,   rate: 0.12, limit: 50400  },
+      { threshold: 50400,   rate: 0.22, limit: 105700 },
+      { threshold: 105700,  rate: 0.24, limit: 201775 },
+      { threshold: 201775,  rate: 0.32, limit: 256225 },
+      { threshold: 256225,  rate: 0.35, limit: 640600 },
+      { threshold: 640600,  rate: 0.37, limit: Infinity },
     ],
     mfj: [
-      { threshold: 0,      rate: 0.10, limit: 23850  },
-      { threshold: 23850,  rate: 0.12, limit: 96950  },
-      { threshold: 96950,  rate: 0.22, limit: 206700 },
-      { threshold: 206700, rate: 0.24, limit: 394600 },
-      { threshold: 394600, rate: 0.32, limit: 501050 },
-      { threshold: 501050, rate: 0.35, limit: 751600 },
-      { threshold: 751600, rate: 0.37, limit: Infinity },
+      { threshold: 0,       rate: 0.10, limit: 24800  },
+      { threshold: 24800,   rate: 0.12, limit: 100800 },
+      { threshold: 100800,  rate: 0.22, limit: 211400 },
+      { threshold: 211400,  rate: 0.24, limit: 403550 },
+      { threshold: 403550,  rate: 0.32, limit: 512450 },
+      { threshold: 512450,  rate: 0.35, limit: 768700 },
+      { threshold: 768700,  rate: 0.37, limit: Infinity },
     ],
     mfs: [
-      { threshold: 0,      rate: 0.10, limit: 11925  },
-      { threshold: 11925,  rate: 0.12, limit: 48475  },
-      { threshold: 48475,  rate: 0.22, limit: 103350 },
-      { threshold: 103350, rate: 0.24, limit: 197300 },
-      { threshold: 197300, rate: 0.32, limit: 250525 },
-      { threshold: 250525, rate: 0.35, limit: 375800 },
-      { threshold: 375800, rate: 0.37, limit: Infinity },
+      { threshold: 0,       rate: 0.10, limit: 12400  },
+      { threshold: 12400,   rate: 0.12, limit: 50400  },
+      { threshold: 50400,   rate: 0.22, limit: 105700 },
+      { threshold: 105700,  rate: 0.24, limit: 201775 },
+      { threshold: 201775,  rate: 0.32, limit: 256225 },
+      { threshold: 256225,  rate: 0.35, limit: 384350 },
+      { threshold: 384350,  rate: 0.37, limit: Infinity },
     ],
     hoh: [
-      { threshold: 0,      rate: 0.10, limit: 17000  },
-      { threshold: 17000,  rate: 0.12, limit: 64850  },
-      { threshold: 64850,  rate: 0.22, limit: 103350 },
-      { threshold: 103350, rate: 0.24, limit: 197300 },
-      { threshold: 197300, rate: 0.32, limit: 250525 },
-      { threshold: 250525, rate: 0.35, limit: 626350 },
-      { threshold: 626350, rate: 0.37, limit: Infinity },
+      { threshold: 0,       rate: 0.10, limit: 17700  },
+      { threshold: 17700,   rate: 0.12, limit: 67450  },
+      { threshold: 67450,   rate: 0.22, limit: 105700 },
+      { threshold: 105700,  rate: 0.24, limit: 201750 },
+      { threshold: 201750,  rate: 0.32, limit: 256200 },
+      { threshold: 256200,  rate: 0.35, limit: 640600 },
+      { threshold: 640600,  rate: 0.37, limit: Infinity },
     ],
   };
 
   const standardDeductions = {
-    single: 15750,
-    mfj: 31500,
-    mfs: 15750,
-    hoh: 23625,
+    single: 16100,
+    mfj: 32200,
+    mfs: 16100,
+    hoh: 24150,
   };
 
   const calculateTax = (grossSalary: number) => {
@@ -3165,15 +3173,27 @@ function RaiseVisualizer() {
     }
 
     const effectiveRate = grossSalary > 0 ? (tax / grossSalary) * 100 : 0;
-    const marginalRate = taxableIncome === 0
-      ? brackets[0].rate
-      : brackets.find(b => b.threshold < taxableIncome && taxableIncome <= b.limit)?.rate || brackets[brackets.length - 1].rate;
+    // With no taxable income, the next dollar is still covered by the standard deduction: 0%.
+    const marginalBracket = taxableIncome === 0
+      ? null
+      : brackets.find(b => b.threshold < taxableIncome && taxableIncome <= b.limit) || brackets[brackets.length - 1];
+    const marginalRate = marginalBracket ? marginalBracket.rate : 0;
+    const marginalThreshold = marginalBracket ? marginalBracket.threshold : 0;
 
-    return { tax, layers, effectiveRate, marginalRate, taxableIncome };
+    return { tax, layers, effectiveRate, marginalRate, marginalThreshold, taxableIncome };
   };
 
   const current = calculateTax(salary);
-  const previous = showBeforeAfter ? calculateTax(prevSalary) : null;
+  const previous = calculateTax(prevSalary);
+  const raiseAmount = salary - prevSalary;
+  const raiseTax = current.tax - previous.tax;
+  const hasRaise = Number.isFinite(raiseAmount) && raiseAmount > 0;
+  const marginalPct = Math.round(current.marginalRate * 100);
+  const whyDiffBody = current.taxableIncome === 0
+    ? t('raiseCalc.whyDiffBodyZero')
+    : current.marginalThreshold === 0
+      ? t('raiseCalc.whyDiffBodyFirst', { rate: marginalPct })
+      : t('raiseCalc.whyDiffBody', { rate: marginalPct, threshold: current.marginalThreshold.toLocaleString() });
 
   return (
     <div id="raise-calculator" className="mb-16 bg-white rounded-2xl border border-ink-100 overflow-hidden">
@@ -3299,7 +3319,7 @@ function RaiseVisualizer() {
 
             <div className="bg-sand-50 rounded-xl p-4 border border-sand-200">
               <p className="text-sm text-ink-600 mb-3">
-                <span className="font-medium text-sand-700">{t('raiseCalc.whyDiff')}</span> {t('raiseCalc.whyDiffBody')}
+                <span className="font-medium text-sand-700">{t('raiseCalc.whyDiff')}</span> {whyDiffBody}
               </p>
             </div>
           </div>
@@ -3335,7 +3355,7 @@ function RaiseVisualizer() {
                   <h4 className="font-medium text-ink-800 mb-3">{t('raiseCalc.beforeHeader', { amount: prevSalary.toLocaleString() })}</h4>
                   <div className="space-y-3">
                     <div className="space-y-1">
-                      {[...calculateTax(prevSalary).layers].reverse().map((layer, idx) => (
+                      {[...previous.layers].reverse().map((layer, idx) => (
                         <div key={idx} className="flex items-center gap-2 text-xs">
                           <div className="flex-1 h-6 bg-gradient-to-r from-steel-100 to-steel-200 rounded flex items-center justify-center font-medium text-steel-700">
                             ${Math.round(layer.income).toLocaleString()} @ {Math.round(layer.rate * 100)}%
@@ -3358,11 +3378,11 @@ function RaiseVisualizer() {
                     <div className="pt-2 border-t border-steel-300 space-y-1 text-sm">
                       <div className="flex justify-between">
                         <span className="text-ink-600">{t('raiseCalc.taxableIncome')}</span>
-                        <span className="font-mono">${Math.round(calculateTax(prevSalary).taxableIncome).toLocaleString()}</span>
+                        <span className="font-mono">${Math.round(previous.taxableIncome).toLocaleString()}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-ink-600">{t('raiseCalc.federalTax')}</span>
-                        <span className="font-mono font-bold text-steel-700">${Math.round(calculateTax(prevSalary).tax).toLocaleString()}</span>
+                        <span className="font-mono font-bold text-steel-700">${Math.round(previous.tax).toLocaleString()}</span>
                       </div>
                     </div>
                   </div>
@@ -3406,28 +3426,34 @@ function RaiseVisualizer() {
                 </div>
               </div>
 
-              <div className="bg-gradient-to-r from-steel-50 to-sage-50 rounded-xl p-6 border border-ink-200">
-                <h4 className="font-medium text-ink-800 mb-4">{t('raiseCalc.whatChanged')}</h4>
-                <div className="space-y-2 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-ink-600">{t('raiseCalc.salaryIncrease')}</span>
-                    <span className="font-mono font-bold text-sage-700">+${(salary - prevSalary).toLocaleString()}</span>
+              {hasRaise ? (
+                <div className="bg-gradient-to-r from-steel-50 to-sage-50 rounded-xl p-6 border border-ink-200">
+                  <h4 className="font-medium text-ink-800 mb-4">{t('raiseCalc.whatChanged')}</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-ink-600">{t('raiseCalc.salaryIncrease')}</span>
+                      <span className="font-mono font-bold text-sage-700">+${raiseAmount.toLocaleString()}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-ink-600">{t('raiseCalc.additionalTax')}</span>
+                      <span className="font-mono text-red-600">+${Math.round(raiseTax).toLocaleString()}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-ink-600">{t('raiseCalc.takeHomeIncrease')}</span>
+                      <span className="font-mono font-bold text-sage-700">+${Math.round(raiseAmount - raiseTax).toLocaleString()}</span>
+                    </div>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-ink-600">{t('raiseCalc.additionalTax')}</span>
-                    <span className="font-mono text-red-600">+${Math.round(current.tax - calculateTax(prevSalary).tax).toLocaleString()}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-ink-600">{t('raiseCalc.takeHomeIncrease')}</span>
-                    <span className="font-mono font-bold text-sage-700">+${Math.round((salary - prevSalary) - (current.tax - calculateTax(prevSalary).tax)).toLocaleString()}</span>
+                  <div className="mt-4 pt-4 border-t border-ink-200">
+                    <p className="text-xs text-ink-500 italic">
+                      {t('raiseCalc.keptPercent', { pct: Math.round((raiseAmount - raiseTax) / raiseAmount * 100) })}
+                    </p>
                   </div>
                 </div>
-                <div className="mt-4 pt-4 border-t border-ink-200">
-                  <p className="text-xs text-ink-500 italic">
-                    {t('raiseCalc.keptPercent', { pct: Math.round(((salary - prevSalary) - (current.tax - calculateTax(prevSalary).tax)) / (salary - prevSalary) * 100) })}
-                  </p>
+              ) : (
+                <div className="bg-gradient-to-r from-steel-50 to-sage-50 rounded-xl p-6 border border-ink-200">
+                  <p className="text-sm text-ink-600">{t('raiseCalc.prevNotLower')}</p>
                 </div>
-              </div>
+              )}
             </div>
           )}
         </div>
